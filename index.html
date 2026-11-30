@@ -840,6 +840,13 @@ input:disabled::placeholder,textarea:disabled::placeholder{color:var(--dm)}
   border-bottom:1px solid rgba(255,138,61,.3);position:sticky;top:var(--nav);z-index:95;
   font-family:var(--fm);font-size:.68rem;color:var(--or);letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .maint-bar.show{display:flex}
+.sec-bar{display:none;align-items:center;justify-content:center;gap:var(--sp5);padding:var(--sp4) var(--sp6);
+  background:linear-gradient(90deg,rgba(255,59,92,.2),rgba(124,92,255,.14));
+  border-bottom:1px solid rgba(255,59,92,.45);position:sticky;top:var(--nav);z-index:96;
+  font-family:var(--fm);font-size:.68rem;color:#ff6b84;letter-spacing:.08em;text-transform:uppercase;text-align:center;font-variant-numeric:tabular-nums}
+.sec-bar.show{display:flex;flex-wrap:wrap}
+.sec-bar .d{width:8px;height:8px;border-radius:50%;background:var(--rd);box-shadow:0 0 8px var(--rd);animation:blink 1.5s infinite var(--e-io);flex:none}
+.sec-bar b{color:#ffd9df;font-weight:700}
 .maint-bar .d{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 8px var(--or);animation:blink 1.5s infinite var(--e-io)}
 
 .toggle{display:inline-flex;align-items:center;gap:var(--sp5);cursor:pointer;user-select:none}
@@ -1843,6 +1850,10 @@ nav{background:var(--lg-spec),rgba(8,11,18,.78)}
 <div class="maint-bar" id="maintBar">
   <span class="d"></span>Mode maintenance actif - seuls les admins voient le site
   <button class="sbtn" style="margin-left:1rem;padding:.2rem .6rem" onclick="toggleMaint(false)">Désactiver</button>
+</div>
+<div class="sec-bar" id="secBar" role="alert">
+  <span class="d"></span><b>Sécurité :</b> la base n'est pas verrouillée, n'importe qui peut lire ou modifier les comptes.
+  <button class="sbtn" style="margin-left:.6rem;padding:.2rem .7rem" onclick="showSecurityHelp()">Comment corriger</button>
 </div>
 <div class="mob-ov" id="mobOv" onclick="closeMob()"></div>
 <div class="mob-menu" id="mobMenu">
@@ -4900,6 +4911,7 @@ window.addEventListener("DOMContentLoaded",async()=>{
   showSkeletons();
   await loadAll();
   await Auth.restore();
+  checkBackendLock();
   await discordConfigLoad();
   applyMaintenance();applyRec();renderContent();
   /* on regarde le repère avant de rendre, pour savoir où atterrir */
@@ -5592,6 +5604,36 @@ function openAccount(){document.getElementById("accountModal").classList.add("sh
   }[session.role]||"Tu es membre de la ARC Alpha.";
 }
 
+/* Detecte si le verrou de base (securite.sql) est pose : on appelle la
+   fonction arc_login ; absente (404), la base accepte encore les acces
+   directs par la cle publique. Bandeau d'alerte pour l'admin seulement. */
+let _backendUnlocked=null;
+async function checkBackendLock(){
+  try{
+    const r=await supaRpc("arc_login",{p_ident:null,p_user_hash:"_probe_",p_pass_hash:"_probe_"});
+    if(r&&r.failed)return; /* reseau : on ne tranche pas */
+    _backendUnlocked=!!(r&&r.missing);
+  }catch(e){return;}
+  applySecurityBar();
+}
+function applySecurityBar(){
+  const el=document.getElementById("secBar");if(!el)return;
+  const show=_backendUnlocked===true&&Auth.ok()&&session.role==="admin";
+  el.classList.toggle("show",show);
+}
+function showSecurityHelp(){
+  uiAlert({kicker:"// SECURITE",title:"Verrouiller la base de donnees",okText:"J'ai compris",
+    message:"La base Supabase accepte encore la lecture et l'ecriture directes avec la cle publique du site "+
+      "(celle qui est dans la page, donc connue de tous). N'importe qui peut lire les mots de passe, se donner "+
+      "admin, prendre un compte ou tout effacer.\n\n"+
+      "A faire une seule fois (5 minutes) :\n"+
+      "1. Supabase > ton projet > SQL Editor.\n"+
+      "2. Colle tout securite.sql (dossier du site) et execute.\n"+
+      "3. Pareil avec rapports.sql puis missions.sql.\n"+
+      "4. Change tous les mots de passe, le tien en premier.\n\n"+
+      "Le site bascule tout seul sur les fonctions securisees : rien a changer dans le code, "+
+      "et ce bandeau disparait."});
+}
 function updateNavUI(){
   const lb=document.getElementById("loginBtn"),uc=document.getElementById("userChip");
   const dl=document.getElementById("dashLock");
@@ -5613,6 +5655,7 @@ function updateNavUI(){
     const ck0=document.getElementById("cmdkHint"); if(ck0)ck0.style.display="none";
     if(dl)dl.textContent="🔒";
   }
+  try{applySecurityBar();}catch(e){}
 }
 
 function applyMaintenance(){
