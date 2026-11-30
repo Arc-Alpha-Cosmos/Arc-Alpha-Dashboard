@@ -11,6 +11,8 @@ function renderReglement(){
   el.innerHTML=sanitizeHtml(html);
 }
 function openReglementEditor(){
+  const lvl=gradeLevel(getSessionGrade());
+  if(!(Auth.ok()&&(session.role==="admin"||session.role==="amiraute"||(session.role!=="brs"&&lvl>=6)))){toast("Accès réservé aux CMD+","error");return;}
   const ed=document.getElementById("reglementEditor");
   if(ed)ed.innerHTML=sanitizeHtml(state.reglement||"");
   document.getElementById("reglementModal").classList.add("show");

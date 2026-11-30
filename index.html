@@ -512,7 +512,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;
 .tbl thead th{position:relative}
 .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tbl tbody td{padding:.62rem var(--sp5);color:var(--tx2);vertical-align:middle}
-.tbl .mat{font-family:var(--fm);font-size:.78rem;color:var(--ac);font-weight:600;font-variant-numeric:tabular-nums}
+.tbl .mat{font-family:var(--fm);font-size:.78rem;color:var(--ac);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .nm{color:var(--tx);font-weight:600}
 .grade-pill{display:inline-flex;align-items:center;padding:var(--sp1) var(--sp4);font-family:var(--fm);font-size:.62rem;
   letter-spacing:.04em;border:1px solid;border-radius:var(--r1);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1563,7 +1563,7 @@ body.edit-mode [data-e]:focus{outline:2px solid var(--ac);background:rgba(0,229,
 .pan-hero-ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--au2);padding-bottom:6px}
 .pan-hero-ico svg{width:46px;height:46px;stroke-width:1.5;filter:drop-shadow(0 0 12px rgba(232,185,35,.45))}
 .pan-hero-k{font-family:var(--fm);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--au-txt);opacity:.85}
-.pan-hero-t{margin:var(--sp4) auto var(--sp4);max-width:22ch;font-family:var(--fs);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.1rem);
+.pan-hero-t{margin:var(--sp4) auto var(--sp4);max-width:32ch;text-wrap:balance;font-family:var(--fs);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.1rem);
   line-height:1.25;letter-spacing:.06em;text-transform:uppercase;background:var(--au-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pan-hero-s{max-width:56ch;margin:0 auto;color:var(--tx2);font-size:.95rem;line-height:1.6}
 .pan-hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp7) var(--sp9);margin-top:var(--sp7);padding-top:var(--sp6);
@@ -1650,6 +1650,19 @@ body.edit-mode [data-e]:focus{outline:2px solid var(--ac);background:rgba(0,229,
 .pan-check{display:flex;align-items:center;gap:var(--sp4);margin:0 0 var(--sp6);font-size:.88rem;color:var(--tx2);cursor:pointer;user-select:none}
 .pan-check input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--au2);cursor:pointer}
 .pan-check b{color:var(--tx);font-weight:600}
+/* icones de navigation au trait (2026-11-30) */
+.nico{width:15px;height:15px;flex:none;display:block}
+.nav-ico{display:inline-flex;align-items:center;font-size:.95rem}
+.nav-ico .nico{width:16px;height:16px}
+#navSubtabs .nav-tab .nico{opacity:.75}
+#navSubtabs .nav-tab.on .nico{opacity:1}
+.nav-perm{display:inline-flex;align-items:center;margin-left:var(--sp1);color:var(--dm);opacity:.55}
+.nav-perm .nico{width:11px;height:11px}
+.nav-tab.on .nav-perm{color:currentColor;opacity:.6}
+.cmdk-item-ic{color:var(--tx2)}
+.cmdk-item.sel .cmdk-item-ic,.cmdk-item:hover .cmdk-item-ic{color:var(--ac)}
+.doc-cat-ico{display:inline-flex;vertical-align:-2px;margin-right:var(--sp3);color:var(--ac)}
+.doc-cat-ico .nico{width:16px;height:16px}
 /* complements propres a l'ancien site */
 .pan-hint{font-family:var(--fm);font-size:.68rem;color:var(--dm)}
 #pantheonModal .hint{font-family:var(--fr);font-weight:400;color:var(--dm);text-transform:none;letter-spacing:0;margin-left:.3em}
@@ -2607,7 +2620,7 @@ nav{background:var(--lg-spec),rgba(8,11,18,.78)}
         <div id="autoReportRow" style="display:none;margin-bottom:1.3rem">
           <div class="panel"><div class="panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
             <div>
-              <div style="font-family:var(--fs);font-weight:700;font-size:.8rem;letter-spacing:.04em">Automatisation des rapports</div>
+              <div style="font-family:var(--fs);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase">Automatisation des rapports</div>
               <div style="font-size:.8rem;color:var(--tx2);margin-top:.3rem;line-height:1.5">Le dimanche à 23h59, tout membre sans rapport validé reçoit un avertissement et dispose de 48h. Passé ce délai, un blâme automatique est appliqué. Les membres dispensés (grade, dispense, absence d'au moins 4 jours) ou crédités par une formation ou un CMD ne sont pas concernés. L'automatisation s'applique à partir de la semaine où elle est activée, puis aux suivantes, sans jamais rattraper les semaines passées. <span style="color:var(--dm)">Réservé VCMD+.</span></div>
             </div>
             <div class="toggle" id="autoReportToggle" onclick="toggleAutoReport()"><div class="toggle-track"></div><span class="toggle-lbl" id="autoReportLbl">Automatisation activée</span></div>
@@ -4861,7 +4874,6 @@ window.addEventListener("DOMContentLoaded",async()=>{
 const SYNC_TABLES=[
   {key:"members",     table:T.members,     into:"members"},
   {key:"blames",      table:T.blames,      into:"blames"},
-  {key:"missions",    table:T.missions,    into:"missions"},
   {key:"announces",   table:T.announce,    into:"announces"},
   {key:"activity",    table:T.activity,    into:"activity", filter:"limit=200&order=created_at.desc"},
   {key:"absences",    table:T.absences,    into:"absences"},
@@ -5286,6 +5298,62 @@ const TAB_META = {
   admin:{label:"Administration", icon:"⚙"}
 };
 
+/* Icones de navigation au trait (traces Lucide, licence ISC), a la place des
+   emoji : meme famille que la barre du haut. Le mode indien garde ses emoji. */
+const UI_ICO={
+  "layout-dashboard":'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  "graduation-cap":'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  "user-plus":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  "file-check":'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  "file-text":'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  swords:'<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>',
+  radio:'<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+  vote:'<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
+  "alert-triangle":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  "clipboard-list":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  contact:'<path d="M16 2v2"/><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M8 2v2"/><circle cx="12" cy="11" r="3"/><rect x="3" y="4" width="18" height="18" rx="2"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  "check-square":'<path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/>',
+  "scroll-text":'<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+  settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  house:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  "layout-list":'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/>',
+  activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  library:'<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+};
+function uiIco(n,cls){
+  const d=UI_ICO[n]||(typeof PAN_ICO!=="undefined"&&PAN_ICO[n])||UI_ICO.folder;
+  return '<svg class="'+(cls||"nico")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+}
+const TAB_ICO={overview:"layout-dashboard",monespace:"user",roster:"users",formations:"graduation-cap",
+  entrainements:"target",recrutements:"user-plus",reserve:"shield",blacklist:"ban",absences:"clock",
+  reports:"file-check",rapports:"file-text",missions:"swords",cmd:"radio",polls:"vote",blames:"alert-triangle",
+  announce:"megaphone",reglement:"clipboard-list",personnages:"contact",documents:"folder",pantheon:"landmark",
+  tasks:"check-square",journal:"scroll-text",admin:"settings"};
+const GROUP_GLYPH_ICO={"⌂":"house","▤":"layout-list","◈":"activity","⚑":"flag","▦":"library","⚙":"settings"};
+const GROUP_ID_ICO={accueil:"house",gestion:"layout-list",activite:"activity",discipline:"flag",ressources:"library",admin:"settings"};
+function navTabIco(t){
+  const meta=TAB_META[t]||{};
+  if(typeof indianIsOn==="function"&&indianIsOn()&&meta.icon)return `<span>${esc(meta.icon)}</span>`;
+  return TAB_ICO[t]?uiIco(TAB_ICO[t]):(meta.icon?`<span>${esc(meta.icon)}</span>`:"");
+}
+/* une icone de groupe choisie a la main dans l'editeur de navigation reste affichee telle quelle */
+function navGroupIco(g){
+  const s=String(g.icon||"").trim();
+  if(GROUP_GLYPH_ICO[s])return uiIco(GROUP_GLYPH_ICO[s]);
+  if(!s&&GROUP_ID_ICO[g.id])return uiIco(GROUP_ID_ICO[g.id]);
+  return esc(s);
+}
+
 let _navGroups = JSON.parse(JSON.stringify(DEFAULT_NAV_GROUPS));
 let _activeGroup = "accueil";
 let _activeTab = "overview";
@@ -5377,7 +5445,7 @@ function renderNav(){
   groupsEl.innerHTML = visibleGroups.map(g=>`
     <button class="nav-group ${g.id===_activeGroup?"on":""}" onclick="selectGroup('${escJs(g.id)}')"
       style="height:auto;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.45rem;background:none;border:none;border-bottom:2px solid ${g.id===_activeGroup?"var(--ac)":"transparent"};color:${g.id===_activeGroup?"var(--ac)":"var(--dm)"};font-family:var(--fs);font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:all .15s">
-      <span style="font-size:.95rem">${esc(g.icon)}</span>${esc(g.label)}
+      <span class="nav-ico">${navGroupIco(g)}</span>${esc(g.label)}
     </button>`).join("");
 
   const activeG = visibleGroups.find(g=>g.id===_activeGroup);
@@ -5395,15 +5463,15 @@ function renderNav(){
     const editable = canEdit(t);
     const lockIcon = showLockIcons
       ? (editable
-          ? `<span title="Vous pouvez modifier cet onglet" style="opacity:.6;font-size:.7rem">✏️</span>`
-          : `<span title="Lecture seule pour la plupart des grades" style="opacity:.5;font-size:.7rem">🔒</span>`)
+          ? `<span class="nav-perm" title="Vous pouvez modifier cet onglet">${uiIco("pencil")}</span>`
+          : `<span class="nav-perm" title="Lecture seule pour la plupart des grades">${uiIco("lock")}</span>`)
       : "";
     const badge = meta.badge
       ? `<span id="${meta.badge}" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--rd);animation:pulseBadge 1.6s ease-in-out infinite"></span>`
       : "";
     return `<button class="nav-tab ${t===_activeTab?"on":""}" onclick="dashTab('${escJs(t)}')"
       style="height:auto;padding:.55rem .9rem;position:relative;display:inline-flex;align-items:center;gap:.4rem">
-      ${meta.icon?`<span>${meta.icon}</span>`:""}${meta.label}${lockIcon}${badge}
+      ${navTabIco(t)}${meta.label}${lockIcon}${badge}
     </button>`;
   }).join("");
 
@@ -6918,7 +6986,7 @@ async function saveFormation(){
 }
 
 async function deleteFormation(id){
-  if(!canEdit("roster")){toast("Réservé aux officiers CPT+","error");return;}
+  if(!canEdit("roster")){toast("Réservé aux MAJ et plus, ou aux CPT chargés de l'effectif","error");return;}
   if(!await uiConfirm({title:"Supprimer la formation",message:"Supprimer cette formation ?",okText:"Supprimer",danger:true}))return;
   if(supaOK)await supaDelete(T.formations,"id=eq."+id);
   const _delF=(state.formations||[]).find(f=>f.id==id);
@@ -8583,7 +8651,7 @@ function openRapportView(id){
         ${rapPill(r)}<span style="font-family:var(--fm);font-size:.62rem;color:var(--dm)">${esc(r.type||"Autre")}</span>
         ${r.published_at?`<span style="font-family:var(--fm);font-size:.62rem;color:var(--gr)">publié sur Discord</span>`:""}
       </div>
-      <div style="font-family:var(--fs);font-size:1rem;font-weight:700;margin-bottom:.25rem">${escTrunc(r.titre,RAP_TITRE_MAX)}</div>
+      <div style="font-family:var(--fs);font-size:1rem;font-weight:700;margin-bottom:.25rem;text-transform:uppercase">${escTrunc(r.titre,RAP_TITRE_MAX)}</div>
       <div style="font-family:var(--fm);font-size:.62rem;color:var(--dm);margin-bottom:.9rem">${esc(r.author_name||"?")}${r.author_grade?" · "+esc(r.author_grade):""} · ${fmtDate(r.created_at)}</div>
       <div style="white-space:pre-wrap;font-size:.86rem;color:var(--tx);line-height:1.7;background:var(--s2);border:1px solid var(--ln);padding:.9rem 1rem">${esc(r.contenu||"")}</div>
       ${rapPiecesHtml(r)}
@@ -9469,6 +9537,8 @@ function renderReglement(){
   el.innerHTML=sanitizeHtml(html);
 }
 function openReglementEditor(){
+  const lvl=gradeLevel(getSessionGrade());
+  if(!(Auth.ok()&&(session.role==="admin"||session.role==="amiraute"||(session.role!=="brs"&&lvl>=6)))){toast("Accès réservé aux CMD+","error");return;}
   const ed=document.getElementById("reglementEditor");
   if(ed)ed.innerHTML=sanitizeHtml(state.reglement||"");
   document.getElementById("reglementModal").classList.add("show");
@@ -11143,10 +11213,10 @@ function renderDocuments(){
   if(!visible.length){el.innerHTML='<div class="empty"><p>Aucun document disponible</p></div>';return;}
   const cats={};
   visible.forEach(d=>{if(!cats[d.category])cats[d.category]=[];cats[d.category].push(d);});
-  const ci={"Formation":"📚","Règlement":"📋","Rapports":"📄","Missions":"🎯","Divers":"📁"};
+  const ci={"Formation":"graduation-cap","Règlement":"clipboard-list","Rapports":"file-text","Missions":"target","Divers":"folder"};
   el.innerHTML=Object.entries(cats).map(([cat,docs])=>`
     <div style="margin-bottom:1.5rem">
-      <div class="sec-head" style="margin-top:0"><h2>${ci[cat]||"📁"} ${esc(cat)}</h2><span class="line"></span></div>
+      <div class="sec-head" style="margin-top:0"><h2><span class="doc-cat-ico">${uiIco(ci[cat]||"folder")}</span>${esc(cat)}</h2><span class="line"></span></div>
       <div class="grid g3">
         ${docs.map(d=>`<div class="card" style="cursor:pointer" onclick="openDocUrl('${escJs(d.id)}')">
           <div class="card-k">${d.min_grade==="ARC"?"Tous les membres":esc(d.min_grade)+"+"}</div>
@@ -11802,7 +11872,7 @@ function renderCmdK(q){
   const box=document.getElementById("cmdkResults");
   const ql=(q||"").trim().toLowerCase();
   const tabs=Object.keys(TAB_META).filter(t=>{try{return canViewTab(t);}catch{return true;}})
-    .map(t=>({type:"tab",id:t,label:TAB_META[t].label,icon:TAB_META[t].icon||"▸"}))
+    .map(t=>({type:"tab",id:t,label:TAB_META[t].label,icon:navTabIco(t)||"▸"}))
     .filter(t=>!ql||t.label.toLowerCase().includes(ql));
   let members=[];
   if(ql){
@@ -11830,7 +11900,7 @@ function renderCmdK(q){
   }
   if(canDebug()){
     const tools=[
-      {type:"debug",icon:"🛠",label:"Tests à faire",hint:"Ctrl+Shift+D",words:"tests à faire menu de débug diagnostic debug"}
+      {type:"debug",icon:uiIco("wrench"),label:"Tests à faire",hint:"Ctrl+Shift+D",words:"tests à faire menu de débug diagnostic debug"}
     ].filter(t=>!ql||t.words.includes(ql));
     if(tools.length)html+='<div class="cmdk-group">Outils</div>';
     tools.forEach(t=>{const i=_cmdkItems.length;_cmdkItems.push({type:t.type});
