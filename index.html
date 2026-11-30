@@ -587,6 +587,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;
 .mis-meta{display:flex;flex-wrap:wrap;gap:var(--sp3) var(--sp6);margin-top:auto;padding-top:var(--sp5);
   border-top:1px solid var(--ln);font-family:var(--fm);font-size:.6rem;color:var(--dm);font-variant-numeric:tabular-nums}
 .mis-meta b{color:var(--tx2);font-weight:400}
+.mis-meta>span{display:inline-flex;align-items:baseline;gap:var(--sp3)}
 .mis-note{padding:var(--sp4) var(--sp5);background:rgba(0,229,255,.05);border-left:2px solid var(--ls);
   font-size:.78rem;color:var(--tx2);line-height:1.55;margin-top:var(--sp4)}
 .mis-next{display:flex;flex-wrap:wrap;gap:var(--sp3);margin-top:var(--sp3)}
@@ -1663,6 +1664,43 @@ body.edit-mode [data-e]:focus{outline:2px solid var(--ac);background:rgba(0,229,
 .cmdk-item.sel .cmdk-item-ic,.cmdk-item:hover .cmdk-item-ic{color:var(--ac)}
 .doc-cat-ico{display:inline-flex;vertical-align:-2px;margin-right:var(--sp3);color:var(--ac)}
 .doc-cat-ico .nico{width:16px;height:16px}
+/* calendrier des absences compact (2026-11-30) */
+.acal-head,.acal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp2)}
+.acal-head{margin-bottom:var(--sp3)}
+.acal-head div{text-align:center;font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);padding:var(--sp2) 0}
+.acal-d{min-height:78px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:var(--sp2);padding:var(--sp3);
+  border:1px solid var(--ln);border-radius:var(--r1);background:rgba(255,255,255,.018);transition:border-color var(--t1) var(--e-out),background-color var(--t1) var(--e-out)}
+.acal-d.we{background:rgba(0,0,0,.18)}
+.acal-d.has{background:rgba(255,59,92,.07);border-color:rgba(255,59,92,.26);cursor:pointer}
+.acal-d.has:hover{border-color:rgba(255,59,92,.6);background:rgba(255,59,92,.11)}
+.acal-d.has:active{transform:translateY(1px)}
+.acal-d.today{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.acal-d.sel{border-color:var(--ye);background:rgba(255,210,61,.1)}
+.acal-n{align-self:flex-start;font-family:var(--fm);font-size:.7rem;line-height:1;color:var(--tx2);font-variant-numeric:tabular-nums;padding:2px 0}
+.acal-d.today .acal-n{color:var(--bg);background:var(--ac);font-weight:700;padding:2px var(--sp2);border-radius:var(--r1)}
+.acal-c{display:block;font-family:var(--fm);font-size:.6rem;line-height:1.5;color:#ffc2cd;background:rgba(255,59,92,.16);border-radius:var(--r1);
+  padding:0 var(--sp2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acal-more{font-family:var(--fm);font-size:.58rem;color:var(--rd)}
+.acal-k{display:none}
+@media (max-width:760px){
+  .acal-d{min-height:46px;padding:var(--sp2);align-items:center;gap:var(--sp1)}
+  .acal-n{align-self:center}
+  .acal-c,.acal-more{display:none}
+  .acal-k{display:block;font-family:var(--fm);font-size:.58rem;font-weight:700;color:var(--rd);line-height:1}
+}
+/* Syncopate en minuscules rend un melange illisible : capitales partout ou elle porte du texte */
+.stat-v,.perso-nm,.me-hero-name,.mis-h h4,.chat-head h4,.chat-newconv,.mob-item,.cmd-value,.hero-stat .v,.ib-title,
+.rte-editor h1,.rte-editor h2,#reglementDisplay h1,#reglementDisplay h2{text-transform:uppercase}
+.nav-ed-tico{display:inline-flex;flex:none;color:var(--dm)}
+@media (max-width:560px){
+  .grid.g4:has(> .stat-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp4)}
+  .grid.g4:has(> .stat-card) .stat-card{padding:var(--sp6) var(--sp5)}
+  .grid.g4:has(> .stat-card) .stat-v{font-size:1.45rem;overflow-wrap:anywhere}
+  .sec-head:has(#absCalLabel) .line{display:none}
+  .sec-head:has(#absCalLabel){flex-wrap:nowrap}
+  #absCalLabel{margin:0 var(--sp3)!important;white-space:nowrap}
+}
+.nav-ed-tico .nico{width:13px;height:13px}
 /* complements propres a l'ancien site */
 .pan-hint{font-family:var(--fm);font-size:.68rem;color:var(--dm)}
 #pantheonModal .hint{font-family:var(--fr);font-weight:400;color:var(--dm);text-transform:none;letter-spacing:0;margin-left:.3em}
@@ -5048,7 +5086,7 @@ function renderNavEditor(){
           const meta = TAB_META[t]||{label:t,icon:""};
           return `<li class="nav-ed-tab">
             <span class="nav-ed-rank">${ti+1}</span>
-            <span class="nav-ed-lbl" title="${esc(meta.label)}">${meta.icon?meta.icon+" ":""}${esc(meta.label)}</span>
+            <span class="nav-ed-tico">${navTabIco(t)}</span><span class="nav-ed-lbl" title="${esc(meta.label)}">${esc(meta.label)}</span>
             <button class="icon-btn" onclick="moveTabInGroup(${gi},${ti},-1)"${ti===0?" disabled":""}
               title="Monter" aria-label="Monter ${esc(meta.label)}">↑</button>
             <button class="icon-btn" onclick="moveTabInGroup(${gi},${ti},1)"${ti===g.tabs.length-1?" disabled":""}
@@ -5062,7 +5100,7 @@ function renderNavEditor(){
         aria-label="Ajouter un onglet au groupe ${esc(g.label)}">
         <option value="">+ Ajouter un onglet…</option>
         ${allTabs.filter(t=>!g.tabs.includes(t)).map(t=>
-          `<option value="${esc(t)}">${TAB_META[t].icon||""} ${esc(TAB_META[t].label)}</option>`).join("")}
+          `<option value="${esc(t)}">${esc(TAB_META[t].label)}</option>`).join("")}
       </select>
     </div>`).join("");
 
@@ -9353,9 +9391,9 @@ function misCarte(m,opts){
   const o=opts||{};
   const objs=String(m.objectifs||"").split("\n").map(s=>s.trim()).filter(Boolean);
   const meta=[];
-  if(m.regiments)meta.push("<b>Régiments</b> "+esc(m.regiments));
-  if(m.participants)meta.push("<b>Participants</b> "+esc(m.participants));
-  if(m.duree)meta.push("<b>Durée</b> "+esc(m.duree));
+  if(m.regiments)meta.push("<span><b>Régiments</b> "+esc(m.regiments)+"</span>");
+  if(m.participants)meta.push("<span><b>Participants</b> "+esc(m.participants)+"</span>");
+  if(m.duree)meta.push("<span><b>Durée</b> "+esc(m.duree)+"</span>");
   return `<article class="mis-card">
     <div class="mis-h">
       <h4>${esc(m.nom||"Mission")}</h4>
@@ -11634,24 +11672,22 @@ function renderAbsCalendar(){
   const isCurrentMonth=today.getMonth()===_absCalMonth&&today.getFullYear()===_absCalYear;
   const todayDate=today.getDate();
 
-  let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-bottom:.5rem">';
-  ["L","M","M","J","V","S","D"].forEach(d=>{
-    html+=`<div style="text-align:center;font-family:var(--fm);font-size:.62rem;color:var(--dm);padding:.3rem 0">${d}</div>`;
-  });
-  html+="</div>";
-  html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem">';
-  for(let i=0;i<startWeekday;i++)html+="<div></div>";
+  let html='<div class="acal-head">';
+  ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(d=>{ html+=`<div>${d}</div>`; });
+  html+='</div><div class="acal">';
+  for(let i=0;i<startWeekday;i++)html+='<div class="acal-pad"></div>';
   for(let day=1;day<=daysInMonth;day++){
     const names=dayMap[day]||[];
     const has=names.length>0;
     const isToday=isCurrentMonth&&day===todayDate;
     const isSel=_absCalSelDay===day;
-    html+=`<div ${has?`onclick="absCalSelectDay(${day})"`:""} title="${esc(names.join(", ")||"")}"
-      style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      border:1px solid ${isSel?"var(--ye)":isToday?"var(--ac)":"var(--ln)"};background:${isSel?"rgba(255,210,61,.12)":has?"rgba(255,59,92,.08)":"var(--s2)"};
-      cursor:${has?"pointer":"default"};position:relative;padding:.2rem">
-      <span style="font-family:var(--fm);font-size:.7rem;color:${isToday?"var(--ac)":has?"var(--rd)":"var(--tx2)"}">${day}</span>
-      ${has?`<span style="font-size:.6rem;color:var(--rd);font-family:var(--fm)">${names.length}</span>`:""}
+    const wd=(startWeekday+day-1)%7;
+    const cls="acal-d"+(wd>=5?" we":"")+(has?" has":"")+(isToday?" today":"")+(isSel?" sel":"");
+    const act=has?` onclick="absCalSelectDay(${day})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();absCalSelectDay(${day})}" role="button" tabindex="0" aria-pressed="${isSel}" aria-label="${day} : ${esc(names.join(", "))}"`:"";
+    const chips=names.slice(0,2).map(n=>`<span class="acal-c">${esc(n)}</span>`).join("");
+    const more=names.length>2?`<span class="acal-more">+${names.length-2}</span>`:"";
+    html+=`<div class="${cls}"${act} title="${esc(names.join(", "))}">
+      <span class="acal-n">${day}</span>${has?`<span class="acal-k">${names.length}</span>${chips}${more}`:""}
     </div>`;
   }
   html+="</div>";
