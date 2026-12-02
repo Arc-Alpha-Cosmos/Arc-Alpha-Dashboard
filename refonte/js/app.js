@@ -227,7 +227,9 @@ function applyRec(){
 
 
 async function toggleRec(){
-  if(!Auth.ok()||session.role!=="admin"){toast("Accès admin requis","error");return;}
+  /* Qui peut agir = qui voit le panneau (canAdminRecrut : VCMD et plus, dont
+     CMD et CMDM), pour ne plus montrer l'interrupteur sans pouvoir l'actionner. */
+  if(!canAdminRecrut()){toast("Réservé au VCMD et plus","error");return;}
   state.recOpen=!state.recOpen;
   if(supaOK)await setConfig("recOpen",state.recOpen);
   applyRec();toast(state.recOpen?"Recrutement ouvert":"Recrutement fermé",state.recOpen?"success":"info");
