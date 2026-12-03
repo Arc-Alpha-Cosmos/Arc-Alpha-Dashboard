@@ -696,9 +696,10 @@ function cmdkActivate(i){
 
 /* Menu en haut : reglage du navigateur (fenetre Compte), comme Verre / Mat.
    Deux lignes : les categories, puis les onglets de la categorie ouverte.
-   La barre laterale reste la valeur par defaut. ?menu=haut ou ?menu=cote
+   Le menu en haut est la valeur par defaut depuis le 2026-12-03 ; un choix
+   deja fait dans ce navigateur (Sur le cote) est respecte. ?menu=haut ou ?menu=cote
    dans l'adresse fixe le reglage (pratique pour partager un apercu). */
-function menuPref(){return uiPrefs.get("menuPos","side")==="top"?"top":"side";}
+function menuPref(){return uiPrefs.get("menuPos","top")==="side"?"side":"top";}
 function applyMenuPos(){
   const top=menuPref()==="top";
   document.body.classList.toggle("nav-top",top);
