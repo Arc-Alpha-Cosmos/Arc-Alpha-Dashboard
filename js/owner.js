@@ -10,6 +10,47 @@ const OWNER_FN=SUPA_URL+"/functions/v1/super-action";
 const OWNER={active:false,token:null};
 function isOwner(){ return OWNER.active===true; }
 
+/* Le jeton proprietaire (signe par le serveur, valable 8 h) est garde dans ce
+   navigateur pour survivre a un rafraichissement. Il est efface a la
+   deconnexion, a son expiration, ou des que le serveur le refuse. Le serveur
+   reverifie la signature et l'expiration a chaque action : le garder ici ne
+   donne aucun droit de plus. */
+const OWNER_STORE="arc_owner_token";
+let _ownerTimer=null;
+function ownerTokenExp(tok){
+  try{
+    let s=String(tok||"").split(".")[0].replace(/-/g,"+").replace(/_/g,"/");
+    while(s.length%4)s+="=";
+    const d=JSON.parse(atob(s));
+    return (d&&d.sub==="owner"&&typeof d.exp==="number")?d.exp:0;
+  }catch(e){ return 0; }
+}
+function ownerActivate(tok){
+  const exp=ownerTokenExp(tok);
+  if(!exp||exp<=Date.now()+30000)return false;
+  OWNER.active=true;OWNER.token=tok;
+  try{localStorage.setItem(OWNER_STORE,tok);}catch(e){}
+  if(_ownerTimer)clearTimeout(_ownerTimer);
+  _ownerTimer=setTimeout(()=>ownerForget("Session propri\u00e9taire expir\u00e9e (8 h) : reconnecte-toi avec Steam."),Math.min(exp-Date.now(),2147483000));
+  return true;
+}
+function ownerForget(msg){
+  const was=OWNER.active;
+  OWNER.active=false;OWNER.token=null;
+  try{localStorage.removeItem(OWNER_STORE);}catch(e){}
+  if(_ownerTimer){clearTimeout(_ownerTimer);_ownerTimer=null;}
+  try{applySiteLock();}catch(e){}
+  if(was&&msg){ try{toast(msg,"error");}catch(e){} }
+}
+function ownerRestore(){
+  let tok=null;
+  try{tok=localStorage.getItem(OWNER_STORE);}catch(e){}
+  if(!tok)return false;
+  if(!ownerActivate(tok)){ try{localStorage.removeItem(OWNER_STORE);}catch(e){} return false; }
+  if(!Auth.ok()){ try{Auth.grantOwner();}catch(e){} }
+  return true;
+}
+
 async function ownerFetch(action,rawBody){
   try{
     const r=await fetch(OWNER_FN+"?action="+encodeURIComponent(action),{
@@ -17,6 +58,9 @@ async function ownerFetch(action,rawBody){
       headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"application/json"},
       body:rawBody
     });
+    if(r.status===403&&action!=="authurl"&&action!=="verify"&&OWNER.active){
+      ownerForget("Session propri\u00e9taire refus\u00e9e par le serveur : reconnecte-toi avec Steam.");
+    }
     return await r.json();
   }catch(e){ return null; }
 }
@@ -44,7 +88,7 @@ async function ownerHandleReturn(){
   const r=await ownerFetch("verify",qs);
   try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}
   if(r&&r.owner&&r.token){
-    OWNER.active=true;OWNER.token=r.token;
+    if(!ownerActivate(r.token)){ try{toast("Jeton propri\u00e9taire invalide","error");}catch(e){} return false; }
     if(!Auth.ok()){ try{Auth.grantOwner();}catch(e){} }
     applySiteLock();
     try{renderDashboard();}catch(e){}
@@ -64,6 +108,7 @@ async function ownerHandleReturn(){
    arrive sur l'ancre discrete #proprietaire (ou #owner). */
 async function ownerBoot(){
   if(await ownerHandleReturn())return;
+  if(ownerRestore())return;
   const h=(location.hash||"").toLowerCase();
   if(h==="#proprietaire"||h==="#owner"){
     try{history.replaceState(null,"",location.pathname);}catch(e){}
