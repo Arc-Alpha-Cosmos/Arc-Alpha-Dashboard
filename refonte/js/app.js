@@ -10,6 +10,8 @@ window.addEventListener("DOMContentLoaded",async()=>{
   showSkeletons();
   await loadAll();
   await Auth.restore();
+  await ownerBoot();
+  applySiteLock();
   await discordConfigLoad();
   applyMaintenance();applyRec();renderContent();
   /* on regarde le repère avant de rendre, pour savoir où atterrir */

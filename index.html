@@ -4167,6 +4167,7 @@ function getMemberMedals(m){
 }
 function canAwardMedals(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="admin"||session.role==="amiraute")return true;
   if(session.role==="brs")return false;
   return gradeLevel(getSessionGrade())>=4;
@@ -4339,6 +4340,7 @@ function sessionMember(){
 }
 function getSessionGrade(){
   if(!Auth.ok()) return null;
+  if(isOwner()) return "ADMIN";
   if(session.role==="admin") return "ADMIN";
   const m=sessionMember();
   if(m&&m.grade) return m.grade;
@@ -4356,6 +4358,7 @@ function gradeLevel(g){
 
 function canEdit(tab){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(tab==="pantheon") return canEditPantheon();
   if(session.role==="admin") return true;
   if(session.role==="brs") return false;
@@ -4525,6 +4528,7 @@ function reportDue(m,weekKey){
 }
 function canExemptReport(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="brs")return false;
   if(session.role==="admin"||session.role==="amiraute")return true;
   return gradeLevel(getSessionGrade())>=4;
@@ -4900,6 +4904,107 @@ const Auth=(function(){
   return Object.freeze({restore,login,watch,integrity,ok,destroy,syncGrade,setPass,setRow,account,proof});
 })();
 
+/* ============================================================
+   Mode proprietaire (owner) - verifie cote serveur par Steam.
+   Le droit ne vient jamais d'un mot de passe ni d'une colonne role :
+   il vient d'une connexion Steam controlee par l'Edge Function
+   steam-owner, qui ne reconnait qu'un seul SteamID (secret serveur).
+   Pouvoir exclusif : verrouiller le site pour tout le monde, admins
+   compris. Cote client on ne fait qu'allumer l'interface ; l'ecriture
+   reelle du verrou est faite par le serveur avec la cle service_role.
+   ============================================================ */
+const OWNER_FN=SUPA_URL+"/functions/v1/steam-owner";
+const OWNER={active:false,token:null};
+function isOwner(){ return OWNER.active===true; }
+
+async function ownerFetch(action,rawBody){
+  try{
+    const r=await fetch(OWNER_FN+"?action="+encodeURIComponent(action),{
+      method:rawBody===undefined?"GET":"POST",
+      headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"application/json"},
+      body:rawBody
+    });
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+async function ownerStartSteam(){
+  const r=await ownerFetch("authurl");
+  if(r&&r.url){ location.href=r.url; }
+  else { try{toast("Service proprietaire indisponible","error");}catch(e){} }
+}
+
+/* Traite le retour de Steam (?owner_return=1&openid.*) puis nettoie l'URL. */
+async function ownerHandleReturn(){
+  const qs=location.search.replace(/^\?/,"");
+  if(!/(^|&)owner_return=1(&|$)/.test(qs)||!/openid\.mode/.test(qs))return false;
+  const r=await ownerFetch("verify",qs);
+  try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}
+  if(r&&r.owner&&r.token){
+    OWNER.active=true;OWNER.token=r.token;
+    try{applySiteLock();updateNavUI();applyPermissionsUI();renderNav();}catch(e){}
+    try{toast("Mode proprietaire actif","success");}catch(e){}
+    return true;
+  }
+  return false;
+}
+
+/* Au demarrage : traite un retour Steam, sinon declenche la connexion si on
+   arrive sur l'ancre discrete #proprietaire (ou #owner). */
+async function ownerBoot(){
+  if(await ownerHandleReturn())return;
+  const h=(location.hash||"").toLowerCase();
+  if(h==="#proprietaire"||h==="#owner"){
+    try{history.replaceState(null,"",location.pathname);}catch(e){}
+    ownerStartSteam();
+  }
+}
+
+/* Pose ou leve le verrou. Reserve au proprietaire ; l'ecriture passe par le
+   serveur, qui re-verifie le jeton avant d'ecrire avec la cle service_role. */
+async function ownerSetLock(on){
+  if(!isOwner())return;
+  let msg="";
+  if(on){ msg=prompt("Message affiche pendant le verrouillage :","Site en maintenance.")||""; }
+  const r=await ownerFetch(on?"lock":"unlock",JSON.stringify({token:OWNER.token,msg:msg}));
+  if(r&&r.ok){
+    const rows=await supaGet(T.config,"key=eq.site_lock");
+    if(rows&&rows.length){try{state.siteLock=JSON.parse(rows[0].value);}catch(e){}}
+    else state.siteLock=on?{on:true,msg:msg}:{on:false};
+    applySiteLock();
+    try{toast(on?"Site verrouille pour tout le monde":"Site deverrouille","success");}catch(e){}
+  }else{
+    try{toast("Action refusee par le serveur","error");}catch(e){}
+  }
+}
+
+/* Dessine (ou retire) l'ecran de verrouillage et le bouton proprietaire. */
+function applySiteLock(){
+  const lock=state.siteLock&&state.siteLock.on;
+  let ov=document.getElementById("siteLockOverlay");
+  if(lock&&!isOwner()){
+    if(!ov){
+      ov=document.createElement("div");ov.id="siteLockOverlay";
+      ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#05070b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:2rem;color:#cfe8ef";
+      ov.innerHTML='<div style="font-size:2.2rem;letter-spacing:.3em;color:#ff5b6a">// ACCES SUSPENDU</div><div id="siteLockMsg" style="max-width:40ch;opacity:.85;line-height:1.5"></div><div style="font-size:.75rem;opacity:.5;letter-spacing:.2em">ARC ALPHA</div>';
+      document.body.appendChild(ov);
+    }
+    const mel=ov.querySelector("#siteLockMsg");
+    if(mel)mel.textContent=(state.siteLock&&state.siteLock.msg)||"Le site est temporairement ferme.";
+  }else if(ov){ ov.remove(); }
+
+  let btn=document.getElementById("ownerLockBtn");
+  if(isOwner()){
+    if(!btn){
+      btn=document.createElement("button");btn.id="ownerLockBtn";
+      btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:100000;background:#0b1018;border:1px solid rgba(120,200,220,.35);color:#cfe8ef;padding:.55rem .8rem;border-radius:10px;cursor:pointer;font:inherit;font-size:.8rem;letter-spacing:.08em;box-shadow:0 6px 20px rgba(0,0,0,.4)";
+      document.body.appendChild(btn);
+      btn.addEventListener("click",()=>ownerSetLock(!(state.siteLock&&state.siteLock.on)));
+    }
+    btn.textContent=(state.siteLock&&state.siteLock.on)?"Deverrouiller le site":"Verrouiller le site";
+  }else if(btn){ btn.remove(); }
+}
+
 /* Pose le rôle d'un compte par la fonction SQL arc_set_role, qui vérifie en
    base que l'appelant détient bien un compte administrateur. La colonne role
    n'est pas modifiable directement par la clé publique une fois le script SQL
@@ -4925,6 +5030,8 @@ window.addEventListener("DOMContentLoaded",async()=>{
   await loadAll();
   await Auth.restore();
   checkBackendLock();
+  await ownerBoot();
+  applySiteLock();
   await discordConfigLoad();
   applyMaintenance();applyRec();renderContent();
   /* on regarde le repère avant de rendre, pour savoir où atterrir */
@@ -4974,6 +5081,7 @@ async function fetchSyncTables(){
 async function loadAll(){
   const [cfg]=await Promise.all([supaGet(T.config),fetchSyncTables()]);
   if(cfg)cfg.forEach(row=>{try{
+    if(row.key==="site_lock"){try{state.siteLock=JSON.parse(row.value);}catch(e){state.siteLock=null;}}
     if(row.key==="recOpen")    state.recOpen    =JSON.parse(row.value);
     if(row.key==="maintenance")state.maintenance=JSON.parse(row.value);
     if(row.key==="autoReport") state.autoReport =JSON.parse(row.value);
@@ -5451,6 +5559,7 @@ function loadNavGroups(){
 
 function canEditNav(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="brs"||session.role==="amiraute") return false;
   const lvl = gradeLevel(getSessionGrade());
@@ -5459,6 +5568,7 @@ function canEditNav(){
 
 function canManageUsers(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="amiraute") return true;
   if(session.role==="brs") return false;
@@ -5469,6 +5579,7 @@ function canManageUsers(){
    Vice-Commandant. Même forme que canEditNav, un cran plus bas. */
 function canAdminRecrut(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="brs"||session.role==="amiraute") return false;
   return gradeLevel(getSessionGrade())>=5;
@@ -5476,6 +5587,7 @@ function canAdminRecrut(){
 
 function canViewTab(tab){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(tab==="admin"){
     /* on entre dans l'onglet dès qu'un panneau s'y adresse à nous : chaque
@@ -10557,6 +10669,7 @@ let _panEditId=null;
 
 function canEditPantheon(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="admin")return true;
   if(session.role==="brs"||session.role==="amiraute")return false;
   return gradeLevel(getSessionGrade())>=6;
@@ -11003,6 +11116,7 @@ async function pollRealtime(){
         cfg.forEach(row=>{try{
           if(row.key==="maintenance") nm=JSON.parse(row.value);
           if(row.key==="recOpen")     nr=JSON.parse(row.value);
+          if(row.key==="site_lock"){ var _sl=null; try{_sl=JSON.parse(row.value);}catch(e){_sl=null;} if(JSON.stringify(_sl)!==JSON.stringify(state.siteLock||null)){ state.siteLock=_sl; cfgChanged=true; try{applySiteLock();}catch(e){} } }
           if(row.key==="autoReport")  state.autoReport=JSON.parse(row.value);
           if(row.key==="effectifCible"){
             const _ec=parseInt(cfgStr(row.value),10);

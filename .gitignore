@@ -3,6 +3,9 @@ NOTES.md
 securite.sql
 rapports.sql
 missions.sql
+proprietaire.sql
+PROPRIETAIRE.md
+supabase/
 REFONTE_*.md
 outils/
 refonte/_test.html

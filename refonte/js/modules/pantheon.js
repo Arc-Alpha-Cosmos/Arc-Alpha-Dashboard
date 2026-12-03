@@ -17,6 +17,7 @@ let _panEditId=null;
 
 function canEditPantheon(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="admin")return true;
   if(session.role==="brs"||session.role==="amiraute")return false;
   return gradeLevel(getSessionGrade())>=6;

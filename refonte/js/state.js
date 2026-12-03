@@ -101,6 +101,7 @@ function sessionMember(){
 }
 function getSessionGrade(){
   if(!Auth.ok()) return null;
+  if(isOwner()) return "ADMIN";
   if(session.role==="admin") return "ADMIN";
   const m=sessionMember();
   if(m&&m.grade) return m.grade;
@@ -118,6 +119,7 @@ function gradeLevel(g){
 
 function canEdit(tab){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="brs") return false;
   if(session.role==="amiraute") return true;
@@ -286,6 +288,7 @@ function reportDue(m,weekKey){
 }
 function canExemptReport(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="brs")return false;
   if(session.role==="admin"||session.role==="amiraute")return true;
   return gradeLevel(getSessionGrade())>=4;

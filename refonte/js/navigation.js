@@ -275,6 +275,7 @@ function loadNavGroups(){
 
 function canEditNav(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="brs"||session.role==="amiraute") return false;
   const lvl = gradeLevel(getSessionGrade());
@@ -283,6 +284,7 @@ function canEditNav(){
 
 function canManageUsers(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="amiraute") return true;
   if(session.role==="brs") return false;
@@ -293,6 +295,7 @@ function canManageUsers(){
    Vice-Commandant. Même forme que canEditNav, un cran plus bas. */
 function canAdminRecrut(){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(session.role==="brs"||session.role==="amiraute") return false;
   return gradeLevel(getSessionGrade())>=5;
@@ -300,6 +303,7 @@ function canAdminRecrut(){
 
 function canViewTab(tab){
   if(!Auth.ok()) return false;
+  if(isOwner()) return true;
   if(session.role==="admin") return true;
   if(tab==="admin"){
     /* on entre dans l'onglet dès qu'un panneau s'y adresse à nous : chaque

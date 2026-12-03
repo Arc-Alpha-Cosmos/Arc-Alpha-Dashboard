@@ -30,6 +30,7 @@ function getMemberMedals(m){
 }
 function canAwardMedals(){
   if(!Auth.ok())return false;
+  if(isOwner())return true;
   if(session.role==="admin"||session.role==="amiraute")return true;
   if(session.role==="brs")return false;
   return gradeLevel(getSessionGrade())>=4;
@@ -441,6 +442,7 @@ async function fetchSyncTables(){
 async function loadAll(){
   const [cfg]=await Promise.all([supaGet(T.config),fetchSyncTables()]);
   if(cfg)cfg.forEach(row=>{try{
+    if(row.key==="site_lock"){try{state.siteLock=JSON.parse(row.value);}catch(e){state.siteLock=null;}}
     if(row.key==="recOpen")    state.recOpen    =JSON.parse(row.value);
     if(row.key==="maintenance")state.maintenance=JSON.parse(row.value);
     if(row.key==="autoReport") state.autoReport =JSON.parse(row.value);
@@ -570,6 +572,7 @@ async function pollRealtime(){
         cfg.forEach(row=>{try{
           if(row.key==="maintenance") nm=JSON.parse(row.value);
           if(row.key==="recOpen")     nr=JSON.parse(row.value);
+          if(row.key==="site_lock"){ var _sl=null; try{_sl=JSON.parse(row.value);}catch(e){_sl=null;} if(JSON.stringify(_sl)!==JSON.stringify(state.siteLock||null)){ state.siteLock=_sl; cfgChanged=true; try{applySiteLock();}catch(e){} } }
           if(row.key==="autoReport")  state.autoReport=JSON.parse(row.value);
           if(row.key==="effectifCible"){
             const _ec=parseInt(cfgStr(row.value),10);
