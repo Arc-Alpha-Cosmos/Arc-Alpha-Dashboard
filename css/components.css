@@ -2098,24 +2098,38 @@ html.glass-on body.nav-top .dash-topnav{background:linear-gradient(180deg,rgba(2
 @media(max-width:980px){body.nav-top .dash-topnav{display:none}}
 @media(prefers-reduced-motion:reduce){.tn-t:active,.tn-g:active,.tn-fv:active{transform:none}}
 
-/* ---------- Effectif : lieutenants en relief, legerement brillants ---------- */
-#rosterBody .grade-pill.gp-lt,
-#rosterBody .grade-avatar[data-g="LT"],
-#rosterBody select.inline-sel[data-grade="LT"]{
-  position:relative;overflow:hidden;color:#f2f6ff!important;
-  background:linear-gradient(180deg,#a9c4ff 0%,#6f9bff 45%,#4a74e0 55%,#6f9bff 100%);
-  border:1px solid rgba(180,205,255,.75);
-  text-shadow:0 1px 1px rgba(8,22,70,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),
-             inset 0 -2px 3px rgba(10,30,95,.5),
-             0 2px 4px rgba(0,0,0,.45),
-             0 0 12px rgba(111,155,255,.4)}
-#rosterBody .grade-pill.gp-lt::after,
-#rosterBody .grade-avatar[data-g="LT"]::after{
-  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
-  background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);
-  animation:ltReflet 3.6s ease-in-out infinite}
-#rosterBody select.inline-sel[data-grade="LT"] option{color:initial;text-shadow:none}
-@keyframes ltReflet{0%,65%{left:-70%}100%{left:130%}}
+/* ---------- Effectif : badges de grade en relief, style futuriste ----------
+   Chaque badge garde la couleur de son grade (currentColor) : verre sombre
+   teinte, arete claire en haut, ombre en bas, halo discret et reflet lent. */
+#rosterBody .grade-pill,
+#rosterBody .grade-avatar,
+#rosterBody select.inline-sel[data-grade]{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 50%,rgba(0,0,0,.16) 51%,rgba(0,0,0,.04) 100%),
+    color-mix(in srgb,currentColor 18%,#0a111c);
+  border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+  text-shadow:0 0 6px color-mix(in srgb,currentColor 50%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),
+             inset 0 -1px 0 rgba(0,0,0,.4),
+             0 1px 2px rgba(0,0,0,.5),
+             0 0 10px color-mix(in srgb,currentColor 20%,transparent);
+  transition:box-shadow var(--t2),border-color var(--t2)}
+#rosterBody tr:hover .grade-pill,
+#rosterBody tr:hover .grade-avatar{
+  border-color:color-mix(in srgb,currentColor 75%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),
+             inset 0 -1px 0 rgba(0,0,0,.4),
+             0 1px 2px rgba(0,0,0,.5),
+             0 0 14px color-mix(in srgb,currentColor 35%,transparent)}
+#rosterBody .grade-pill::after,
+#rosterBody .grade-avatar::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);
+  background-size:260% 100%;background-position:160% 0;
+  animation:gradeReflet 7s ease-in-out infinite}
+#rosterBody .grade-avatar::after{animation-delay:.3s}
+#rosterBody select.inline-sel[data-grade] option{text-shadow:none}
+@keyframes gradeReflet{0%,72%{background-position:160% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){
-  #rosterBody .grade-pill.gp-lt::after,#rosterBody .grade-avatar[data-g="LT"]::after{animation:none;display:none}}
+  #rosterBody .grade-pill::after,#rosterBody .grade-avatar::after{animation:none;display:none}}
