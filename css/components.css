@@ -2144,3 +2144,10 @@ html.glass-on body.nav-top .dash-topnav{background:linear-gradient(180deg,rgba(2
   text-shadow:0 0 8px rgba(232,185,35,.45);white-space:nowrap}
 .tr-discord{font-family:var(--fm);font-size:.76rem;color:var(--tx2)}
 #troopersInfo{font-size:.7rem}
+/* Effectif Troopers : modification depuis le site */
+#troopersBody .tr-act{white-space:nowrap;text-align:right}
+#troopersBody .tr-act .sbtn{padding:.35rem .5rem;margin-left:.25rem}
+.sbtn.tr-del:hover{color:var(--rd);border-color:rgba(255,59,92,.45)}
+.tr-units{display:flex;flex-direction:column;gap:.5rem}
+.tr-unit{display:flex;align-items:center;gap:.8rem;padding:.55rem .7rem;border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.02)}
+.tr-unit .mono-dm{flex:1}
