@@ -76,6 +76,12 @@ const sh=()=>({apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,"Content-Type":"
 let _netOkAt=0,_netFailAt=0;
 async function supaGet(table,filter=""){
   try{
+    // arc_users est verrouillee (securite.sql) : la cle anon ne peut lire que
+    // certaines colonnes. Lire "*" renvoie 401 (pass_hash non accorde), d'ou des
+    // comptes vides. On restreint donc la lecture aux colonnes autorisees.
+    if(table===T.users && !/(^|[?&])select=/.test(filter)){
+      filter=(filter?filter+"&":"")+"select=id,user_hash,display,role,member_id,grade,created_at";
+    }
     const sep=filter?"&":"";
     const url=`${SUPA_URL}/rest/v1/${table}?${filter}${sep}order=created_at.desc`;
     const r=await fetch(url,{headers:sh()});

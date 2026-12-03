@@ -7,6 +7,7 @@ function discordIdentity(payload){
 }
 
 function canConfigDiscord(){
+  if(typeof isOwner!=="undefined"&&isOwner()) return true;
   if(!Auth.ok()) return false;
   if(session.role==="admin"||session.role==="amiraute") return true;
   if(session.role==="brs") return false;
@@ -28,7 +29,24 @@ let _dscRpc=null;
 async function discordConfigLoad(){
   if(_dscRpc===false)return false;
   const pr=(Auth.ok()&&Auth.proof)?Auth.proof():null;
-  if(!pr)return false;
+  if(!pr){
+    // Mode proprietaire (Steam, sans compte) : lecture de la config Discord via
+    // la fonction serveur, qui lit avec la cle service_role apres verification du jeton.
+    if(typeof OWNER!=="undefined"&&OWNER.active&&OWNER.token){
+      const o=await ownerFetch("readcfg",JSON.stringify({token:OWNER.token}));
+      if(o&&o.ok===true&&o.data&&typeof o.data==="object"){
+        _dscRpc=true;
+        Object.keys(DISCORD_KEYS).forEach(k=>{
+          if(!(k in o.data))return;
+          const v=cfgStr(o.data[k]), dest=DISCORD_KEYS[k];
+          state.discord[dest]=(dest==="style")?(v||"detaille"):v;
+        });
+        try{renderDiscordPanel();}catch(e){}
+        return true;
+      }
+    }
+    return false;
+  }
   const r=await supaRpc("arc_discord_config",{p_auth_hash:pr.uh,p_auth_pass:pr.ph});
   if(r.missing){_dscRpc=false;return false;}
   if(!r.ok||!r.data||typeof r.data!=="object")return false;
