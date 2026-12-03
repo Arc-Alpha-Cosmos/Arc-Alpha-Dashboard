@@ -217,7 +217,7 @@ const TAB_META = {
   overview:{label:"Vue d'ensemble", icon:""},
   monespace:{label:"Mon espace", icon:"👤"},
   roster:{label:"Effectif", icon:""},
-  troopers:{label:"Effectif Troopers", icon:""},
+  troopers:{label:"Comportement ARC Troopers", icon:""},
   formations:{label:"Formations", icon:"🎓"},
   entrainements:{label:"Entraînements", icon:"🎯"},
   recrutements:{label:"Recrutements", icon:"📝"},
