@@ -115,7 +115,14 @@ async function gwTry(op,table,data,match){
   if(_gwOn===false)return{done:false};
   if(table===T.messages||table===T.rapports)return{done:false};
   const pr=(typeof Auth!=="undefined"&&Auth.proof)?Auth.proof():null;
-  if(!pr)return{done:false};         // visiteur non connecté : voie publique directe
+  if(!pr){
+    if(typeof OWNER!=="undefined"&&OWNER.active&&OWNER.token){
+      if((op==="update"||op==="delete")&&match===null)return{done:false};
+      const o=await ownerWrite(op,table,data,match);
+      if(o&&o.done)return o;
+    }
+    return{done:false};         // visiteur non connecté : voie publique directe
+  }
   if((op==="update"||op==="delete")&&match===null)return{done:false};
   const r=await supaRpc("arc_write",{p_auth_hash:pr.uh,p_auth_pass:pr.ph,
     p_table:table,p_op:op,p_data:data||{},p_match:match||{}});

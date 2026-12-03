@@ -4640,7 +4640,14 @@ async function gwTry(op,table,data,match){
   if(_gwOn===false)return{done:false};
   if(table===T.messages||table===T.rapports)return{done:false};
   const pr=(typeof Auth!=="undefined"&&Auth.proof)?Auth.proof():null;
-  if(!pr)return{done:false};         // visiteur non connecté : voie publique directe
+  if(!pr){
+    if(typeof OWNER!=="undefined"&&OWNER.active&&OWNER.token){
+      if((op==="update"||op==="delete")&&match===null)return{done:false};
+      const o=await ownerWrite(op,table,data,match);
+      if(o&&o.done)return o;
+    }
+    return{done:false};         // visiteur non connecté : voie publique directe
+  }
   if((op==="update"||op==="delete")&&match===null)return{done:false};
   const r=await supaRpc("arc_write",{p_auth_hash:pr.uh,p_auth_pass:pr.ph,
     p_table:table,p_op:op,p_data:data||{},p_match:match||{}});
@@ -4947,6 +4954,16 @@ async function ownerFetch(action,rawBody){
     });
     return await r.json();
   }catch(e){ return null; }
+}
+
+/* Ecriture en base en mode proprietaire : passe par la fonction serveur, qui
+   ecrit avec la cle service_role apres verification du jeton. */
+async function ownerWrite(op,table,data,match){
+  if(!(typeof OWNER!=="undefined"&&OWNER.active&&OWNER.token))return{done:false};
+  const r=await ownerFetch("write",JSON.stringify({token:OWNER.token,table:table,op:op,data:data||{},match:match||{}}));
+  if(r&&r.ok===true)return{done:true,ok:true,data:r.data};
+  if(r&&r.ok===false)return{done:true,ok:false,data:null};
+  return{done:false};
 }
 
 async function ownerStartSteam(){

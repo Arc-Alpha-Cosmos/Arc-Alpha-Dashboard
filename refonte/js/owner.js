@@ -20,6 +20,16 @@ async function ownerFetch(action,rawBody){
   }catch(e){ return null; }
 }
 
+/* Ecriture en base en mode proprietaire : passe par la fonction serveur, qui
+   ecrit avec la cle service_role apres verification du jeton. */
+async function ownerWrite(op,table,data,match){
+  if(!(typeof OWNER!=="undefined"&&OWNER.active&&OWNER.token))return{done:false};
+  const r=await ownerFetch("write",JSON.stringify({token:OWNER.token,table:table,op:op,data:data||{},match:match||{}}));
+  if(r&&r.ok===true)return{done:true,ok:true,data:r.data};
+  if(r&&r.ok===false)return{done:true,ok:false,data:null};
+  return{done:false};
+}
+
 async function ownerStartSteam(){
   const r=await ownerFetch("authurl");
   if(r&&r.url){ location.href=r.url; }
