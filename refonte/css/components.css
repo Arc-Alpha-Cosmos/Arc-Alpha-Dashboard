@@ -1535,7 +1535,7 @@ nav.top-nav{height:var(--nav);background:rgba(9,12,18,.82);backdrop-filter:blur(
 
 /* ---------- Zone de contenu, fil d'Ariane, en-tete de page ---------- */
 .dash-main{padding:var(--sp7) var(--sp8) var(--sp10)}
-.dash-main>.dash-tab{max-width:1360px}
+.dash-main>.dash-tab{max-width:none}
 .crumbs{font-family:var(--fr);font-size:.8rem;letter-spacing:0;text-transform:none;color:var(--dm);margin-bottom:var(--sp6);gap:var(--sp2)}
 .crumbs button{padding:var(--sp1) var(--sp3);display:inline-flex;align-items:center;gap:var(--sp3)}
 .crumbs button svg{width:14px;height:14px}
@@ -2058,7 +2058,7 @@ td .empty::before{width:34px;height:34px}
 .dash-topnav{display:none}
 body.nav-top .dash-topnav{display:block;position:sticky;top:var(--nav);z-index:90;background:var(--bg2);border-bottom:1px solid var(--ln)}
 body.nav-top .dash-side{display:none}
-.tn-in{max-width:1680px;margin:0 auto;padding:0 var(--sp7)}
+.tn-in{padding:0 var(--sp7)}
 .tn-row{display:flex;align-items:center;gap:var(--sp2);overflow-x:auto;scrollbar-width:none}
 .tn-row::-webkit-scrollbar{display:none}
 .tn-groups{height:48px}
