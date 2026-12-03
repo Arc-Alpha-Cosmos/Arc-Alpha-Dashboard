@@ -13,12 +13,12 @@
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/variables.css?v=202612032200">
-<link rel="stylesheet" href="css/layout.css?v=202612032200">
-<link rel="stylesheet" href="css/components.css?v=202612032200">
-<link rel="stylesheet" href="css/responsive.css?v=202612032200">
-<link rel="stylesheet" href="css/glass.css?v=202612032200">
-<link rel="stylesheet" href="css/pantheon.css?v=202612032200">
+<link rel="stylesheet" href="css/variables.css?v=202612032300">
+<link rel="stylesheet" href="css/layout.css?v=202612032300">
+<link rel="stylesheet" href="css/components.css?v=202612032300">
+<link rel="stylesheet" href="css/responsive.css?v=202612032300">
+<link rel="stylesheet" href="css/glass.css?v=202612032300">
+<link rel="stylesheet" href="css/pantheon.css?v=202612032300">
 <script>/* apparence posee avant le premier affichage, pour eviter un flash mat puis verre */
 try{var _lk=JSON.parse(localStorage.getItem("arcui_look")||'"glass"');var _rt=window.matchMedia&&matchMedia("(prefers-reduced-transparency: reduce)").matches;
 if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e){document.documentElement.classList.add("glass-on");}</script>
@@ -695,6 +695,29 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
           <table class="tbl cards">
             <thead><tr><th>Grade</th><th>Matricule</th><th>Nom</th><th>Régiment</th><th>RCT</th><th>Formations</th><th>Statut</th><th>Dernière promo</th><th>CMD<span class="info-help" tabindex="0" data-tip-title="CMD de mission" data-tip="Points gagnés en commandant une mission.<br><br>Chef de mission : +1 pt<br>Second : +0.5 pt<br><br>Réservé aux officiers LT et plus.">?</span></th><th>Promo<span class="info-help" tabindex="0" data-tip-title="Règles de promotion" data-tip="✅ = éligible, ⛔ = pas encore.<br><br>ARC→SGT : 10j<br>SGT→LT : 17j<br>LT→CPT : 20j + 1.5 CMD<br>CPT→MAJ : 25j + 3 CMD<br>MAJ→VCMD : 30j + 5 CMD<br>VCMD→CMD : 30j + 8 CMD<br>CMD→CMDM : manuel">?</span></th><th class="ta-r">Actions</th></tr></thead>
             <tbody id="rosterBody"></tbody>
+          </table>
+        </div></div>
+      </div>
+
+      <!-- EFFECTIF ARC TROOPERS (lu en direct dans le Google Sheet) -->
+      <div class="dash-tab" data-dtc="troopers" style="display:none">
+        <div class="sec-head"><h2>Effectif ARC Troopers</h2><span class="line"></span>
+          <div class="roster-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="troopersSearchInput" placeholder="Rechercher (nom, matricule, régiment, Discord…)" oninput="troopersSearchQ=this.value;renderTroopers()">
+            <button id="troopersSearchClear" style="display:none" onclick="troopersSearchQ='';document.getElementById('troopersSearchInput').value='';renderTroopers()" title="Effacer" aria-label="Effacer"><i data-lucide="x"></i></button>
+          </div>
+          <select class="inline-sel" id="troopersFReg" aria-label="Filtrer par régiment" onchange="troopersFilterReg=this.value;renderTroopers()"><option value="">Tous les régiments</option></select>
+          <span class="tag" id="troopersCount"></span>
+          <span class="mono-dm" id="troopersInfo"></span>
+          <button class="sbtn" onclick="troopersRefresh()" title="Relire le Google Sheet"><i data-lucide="refresh-cw"></i>Actualiser</button>
+          <a class="sbtn" href="https://docs.google.com/spreadsheets/d/18D-d_aqrDANxvwn7_RLJGsK3stRA5scUFXrOkh-deII/edit#gid=375145572" target="_blank" rel="noopener" title="Ouvrir le Google Sheet pour modifier l'effectif"><i data-lucide="external-link"></i>Ouvrir le doc</a>
+        </div>
+        <div class="plc-band" id="troopersBand" aria-label="Troopers par régiment"></div>
+        <div class="panel"><div class="panel-body flush">
+          <table class="tbl cards">
+            <thead><tr><th>Régiment</th><th>Matricule</th><th>Nom</th><th>Discipline &amp; respect</th><th>Comportement</th><th>Missions Arc Alpha</th><th>Médaille</th><th>Arrivée</th><th>Discord</th></tr></thead>
+            <tbody id="troopersBody"></tbody>
           </table>
         </div></div>
       </div>
@@ -2447,40 +2470,41 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
   <div class="foot-bar"><span>// ARC ALPHA - CLASSIFIED OMEGA</span><span><span class="on-dot"></span>OPÉRATIONNEL</span></div>
 </footer>
 <div id="globalTooltip"></div>
-<script src="js/utils.js?v=202612032200"></script>
-<script src="js/data.js?v=202612032200"></script>
-<script src="js/state.js?v=202612032200"></script>
-<script src="js/navigation.js?v=202612032200"></script>
-<script src="js/modules/overview.js?v=202612032200"></script>
-<script src="js/modules/cmd.js?v=202612032200"></script>
-<script src="js/modules/roster.js?v=202612032200"></script>
-<script src="js/modules/formations.js?v=202612032200"></script>
-<script src="js/modules/entrainements.js?v=202612032200"></script>
-<script src="js/modules/blames.js?v=202612032200"></script>
-<script src="js/modules/absences.js?v=202612032200"></script>
-<script src="js/modules/reports.js?v=202612032200"></script>
-<script src="js/modules/rapports.js?v=202612032200"></script>
-<script src="js/modules/missions.js?v=202612032200"></script>
-<script src="js/modules/announces.js?v=202612032200"></script>
-<script src="js/modules/reglement.js?v=202612032200"></script>
-<script src="js/modules/documents.js?v=202612032200"></script>
-<script src="js/modules/personnages.js?v=202612032200"></script>
-<script src="js/modules/tasks.js?v=202612032200"></script>
-<script src="js/modules/polls.js?v=202612032200"></script>
-<script src="js/modules/chat.js?v=202612032200"></script>
-<script src="js/modules/monespace.js?v=202612032200"></script>
-<script src="js/modules/admin.js?v=202612032200"></script>
-<script src="js/modules/journal.js?v=202612032200"></script>
-<script src="js/modules/debug.js?v=202612032200"></script>
-<script src="js/modules/discord.js?v=202612032200"></script>
-<script src="js/modules/recrutements.js?v=202612032200"></script>
-<script src="js/modules/indian.js?v=202612032200"></script>
-<script src="js/modules/calendrier.js?v=202612032200"></script>
-<script src="js/modules/stats.js?v=202612032200"></script>
-<script src="js/modules/historique.js?v=202612032200"></script>
-<script src="js/modules/pantheon.js?v=202612032200"></script>
-<script src="js/notifications.js?v=202612032200"></script>
-<script src="js/owner.js?v=202612032200"></script>
-<script src="js/protection.js?v=202612032200"></script>
-<script src="js/app.js?v=202612032200"></script>
+<script src="js/utils.js?v=202612032300"></script>
+<script src="js/data.js?v=202612032300"></script>
+<script src="js/state.js?v=202612032300"></script>
+<script src="js/navigation.js?v=202612032300"></script>
+<script src="js/modules/overview.js?v=202612032300"></script>
+<script src="js/modules/cmd.js?v=202612032300"></script>
+<script src="js/modules/roster.js?v=202612032300"></script>
+<script src="js/modules/troopers.js?v=202612032300"></script>
+<script src="js/modules/formations.js?v=202612032300"></script>
+<script src="js/modules/entrainements.js?v=202612032300"></script>
+<script src="js/modules/blames.js?v=202612032300"></script>
+<script src="js/modules/absences.js?v=202612032300"></script>
+<script src="js/modules/reports.js?v=202612032300"></script>
+<script src="js/modules/rapports.js?v=202612032300"></script>
+<script src="js/modules/missions.js?v=202612032300"></script>
+<script src="js/modules/announces.js?v=202612032300"></script>
+<script src="js/modules/reglement.js?v=202612032300"></script>
+<script src="js/modules/documents.js?v=202612032300"></script>
+<script src="js/modules/personnages.js?v=202612032300"></script>
+<script src="js/modules/tasks.js?v=202612032300"></script>
+<script src="js/modules/polls.js?v=202612032300"></script>
+<script src="js/modules/chat.js?v=202612032300"></script>
+<script src="js/modules/monespace.js?v=202612032300"></script>
+<script src="js/modules/admin.js?v=202612032300"></script>
+<script src="js/modules/journal.js?v=202612032300"></script>
+<script src="js/modules/debug.js?v=202612032300"></script>
+<script src="js/modules/discord.js?v=202612032300"></script>
+<script src="js/modules/recrutements.js?v=202612032300"></script>
+<script src="js/modules/indian.js?v=202612032300"></script>
+<script src="js/modules/calendrier.js?v=202612032300"></script>
+<script src="js/modules/stats.js?v=202612032300"></script>
+<script src="js/modules/historique.js?v=202612032300"></script>
+<script src="js/modules/pantheon.js?v=202612032300"></script>
+<script src="js/notifications.js?v=202612032300"></script>
+<script src="js/owner.js?v=202612032300"></script>
+<script src="js/protection.js?v=202612032300"></script>
+<script src="js/app.js?v=202612032300"></script>
 </body></html>
