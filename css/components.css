@@ -2101,8 +2101,8 @@ html.glass-on body.nav-top .dash-topnav{background:linear-gradient(180deg,rgba(2
 /* ---------- Effectif : badges de grade en relief, style futuriste ----------
    Chaque badge garde la couleur de son grade (currentColor) : verre sombre
    teinte, arete claire en haut, ombre en bas, halo discret et reflet lent. */
-#rosterBody .grade-pill,
-#rosterBody .grade-avatar,
+:is(#rosterBody,#troopersBody,#troopersBand) .grade-pill,
+:is(#rosterBody,#troopersBody) .grade-avatar,
 #rosterBody select.inline-sel[data-grade]{
   position:relative;overflow:hidden;isolation:isolate;
   background:
@@ -2115,21 +2115,32 @@ html.glass-on body.nav-top .dash-topnav{background:linear-gradient(180deg,rgba(2
              0 1px 2px rgba(0,0,0,.5),
              0 0 10px color-mix(in srgb,currentColor 20%,transparent);
   transition:box-shadow var(--t2),border-color var(--t2)}
-#rosterBody tr:hover .grade-pill,
-#rosterBody tr:hover .grade-avatar{
+:is(#rosterBody,#troopersBody) tr:hover .grade-pill,
+:is(#rosterBody,#troopersBody) tr:hover .grade-avatar{
   border-color:color-mix(in srgb,currentColor 75%,transparent);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.26),
              inset 0 -1px 0 rgba(0,0,0,.4),
              0 1px 2px rgba(0,0,0,.5),
              0 0 14px color-mix(in srgb,currentColor 35%,transparent)}
-#rosterBody .grade-pill::after,
-#rosterBody .grade-avatar::after{
+:is(#rosterBody,#troopersBody,#troopersBand) .grade-pill::after,
+:is(#rosterBody,#troopersBody) .grade-avatar::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);
   background-size:260% 100%;background-position:160% 0;
   animation:gradeReflet 7s ease-in-out infinite}
-#rosterBody .grade-avatar::after{animation-delay:.3s}
+:is(#rosterBody,#troopersBody) .grade-avatar::after{animation-delay:.3s}
 #rosterBody select.inline-sel[data-grade] option{text-shadow:none}
 @keyframes gradeReflet{0%,72%{background-position:160% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){
-  #rosterBody .grade-pill::after,#rosterBody .grade-avatar::after{animation:none;display:none}}
+  :is(#rosterBody,#troopersBody,#troopersBand) .grade-pill::after,:is(#rosterBody,#troopersBody) .grade-avatar::after{animation:none;display:none}}
+
+/* ---------- Effectif ARC Troopers ---------- */
+.tr-etat{display:inline-flex;align-items:center;gap:var(--sp3);font-size:.82rem;font-weight:500;white-space:nowrap}
+.tr-etat .d{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.tr-ok{color:var(--gr)}
+.tr-warn{color:var(--or)}
+.tr-bad{color:var(--rd)}
+.tr-medaille{font-family:var(--fm);font-size:.76rem;font-weight:700;color:var(--gd,#e8b923);
+  text-shadow:0 0 8px rgba(232,185,35,.45);white-space:nowrap}
+.tr-discord{font-family:var(--fm);font-size:.76rem;color:var(--tx2)}
+#troopersInfo{font-size:.7rem}
