@@ -174,24 +174,22 @@ function renderAbsCalendar(){
   const isCurrentMonth=today.getMonth()===_absCalMonth&&today.getFullYear()===_absCalYear;
   const todayDate=today.getDate();
 
-  let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-bottom:.5rem">';
-  ["L","M","M","J","V","S","D"].forEach(d=>{
-    html+=`<div style="text-align:center;font-family:var(--fm);font-size:.74rem;color:var(--dm);padding:.3rem 0">${d}</div>`;
-  });
-  html+="</div>";
-  html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem">';
-  for(let i=0;i<startWeekday;i++)html+="<div></div>";
+  let html='<div class="acal-head">';
+  ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(d=>{ html+=`<div>${d}</div>`; });
+  html+='</div><div class="acal">';
+  for(let i=0;i<startWeekday;i++)html+='<div class="acal-pad"></div>';
   for(let day=1;day<=daysInMonth;day++){
     const names=dayMap[day]||[];
     const has=names.length>0;
     const isToday=isCurrentMonth&&day===todayDate;
     const isSel=_absCalSelDay===day;
-    html+=`<div ${has?`onclick="absCalSelectDay(${day})"`:""} title="${esc(names.join(", ")||"")}"
-      style="min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      border:1px solid ${isSel?"var(--ye)":isToday?"var(--ac)":"var(--ln)"};background:${isSel?"rgba(255,210,61,.12)":has?"rgba(255,59,92,.08)":"var(--s2)"};
-      cursor:${has?"pointer":"default"};position:relative;padding:.2rem">
-      <span style="font-family:var(--fm);font-size:.74rem;color:${isToday?"var(--ac)":has?"var(--rd)":"var(--tx2)"}">${day}</span>
-      ${has?`<span style="font-size:.74rem;color:var(--rd);font-family:var(--fm)">${names.length}</span>`:""}
+    const wd=(startWeekday+day-1)%7;
+    const cls="acal-d"+(wd>=5?" we":"")+(has?" has":"")+(isToday?" today":"")+(isSel?" sel":"");
+    const act=has?` onclick="absCalSelectDay(${day})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();absCalSelectDay(${day})}" role="button" tabindex="0" aria-pressed="${isSel}" aria-label="${day} : ${esc(names.join(", "))}"`:"";
+    const chips=names.slice(0,2).map(n=>`<span class="acal-c">${esc(n)}</span>`).join("");
+    const more=names.length>2?`<span class="acal-more">+${names.length-2}</span>`:"";
+    html+=`<div class="${cls}"${act} title="${esc(names.join(", "))}">
+      <span class="acal-n">${day}</span>${has?`<span class="acal-k">${names.length}</span>${chips}${more}`:""}
     </div>`;
   }
   html+="</div>";

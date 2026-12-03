@@ -2026,3 +2026,30 @@ td .empty::before{width:34px;height:34px}
 .kpi-trend{white-space:normal;flex-wrap:wrap;row-gap:0}
 .kpi-trend .ctx{white-space:nowrap}
 .kpi .l{padding-right:40px}
+
+/* Calendrier des absences : noms dans les cases, week-end grise, jour courant (repris du site en service, 2026-12-03) */
+.acal-head,.acal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp2)}
+.acal-head{margin-bottom:var(--sp3)}
+.acal-head div{text-align:center;font-family:var(--fm);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);padding:var(--sp2) 0}
+.acal-d{min-height:78px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:var(--sp2);padding:var(--sp3);
+  border:1px solid var(--ln);border-radius:var(--r1);background:rgba(255,255,255,.018);transition:border-color var(--t1) ease-out,background-color var(--t1) ease-out}
+.acal-d.we{background:rgba(0,0,0,.18)}
+.acal-d.has{background:rgba(255,59,92,.07);border-color:rgba(255,59,92,.26);cursor:pointer}
+.acal-d.has:hover{border-color:rgba(255,59,92,.6);background:rgba(255,59,92,.11)}
+.acal-d.has:active{transform:translateY(1px)}
+.acal-d.has:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.acal-d.today{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.acal-d.sel{border-color:var(--ye);background:rgba(255,210,61,.1)}
+.acal-n{align-self:flex-start;font-family:var(--fm);font-size:.74rem;line-height:1;color:var(--tx2);font-variant-numeric:tabular-nums;padding:2px 0}
+.acal-d.today .acal-n{color:var(--bg);background:var(--ac);font-weight:700;padding:2px var(--sp2);border-radius:var(--r1)}
+.acal-c{display:block;font-family:var(--fm);font-size:.66rem;line-height:1.5;color:#ffc2cd;background:rgba(255,59,92,.16);border-radius:var(--r1);
+  padding:0 var(--sp2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acal-more{font-family:var(--fm);font-size:.62rem;color:var(--rd)}
+.acal-k{display:none}
+@media (max-width:760px){
+  .acal-d{min-height:46px;padding:var(--sp2);align-items:center;gap:var(--sp1)}
+  .acal-n{align-self:center}
+  .acal-c,.acal-more{display:none}
+  .acal-k{display:block;font-family:var(--fm);font-size:.62rem;font-weight:700;color:var(--rd);line-height:1}
+}
+@media(prefers-reduced-motion:reduce){.acal-d.has:active{transform:none}}
