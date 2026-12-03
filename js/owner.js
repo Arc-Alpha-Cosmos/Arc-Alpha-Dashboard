@@ -48,6 +48,10 @@ function ownerRestore(){
   if(!tok)return false;
   if(!ownerActivate(tok)){ try{localStorage.removeItem(OWNER_STORE);}catch(e){} return false; }
   if(!Auth.ok()){ try{Auth.grantOwner();}catch(e){} }
+  /* comme au retour de Steam : en-tete (nom, role) et menus suivent la session */
+  try{updateNavUI();}catch(e){}
+  try{applyPermissionsUI();}catch(e){}
+  try{renderNav();}catch(e){}
   return true;
 }
 
