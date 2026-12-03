@@ -539,6 +539,7 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
     <button class="btn btn-primary" onclick="openLogin()">Se connecter</button>
   </div>
   <div id="dashContent" style="display:none">
+    <div class="dash-topnav" id="dashTopNav" role="navigation" aria-label="Menu du tableau de bord"></div>
     <div class="dash-layout">
       <aside class="dash-side" id="dashSide" aria-label="Menu du tableau de bord">
         <div class="side-head"><span class="side-title">Centre de commandement</span>
@@ -1450,6 +1451,15 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
           <button type="button" id="lookMat" onclick="setLook('mat')">Mat</button>
         </div>
         <div class="mono-xs" id="lookHint" style="margin-top:var(--sp3)">Réglage propre à ce navigateur.</div>
+      </div>
+
+      <div class="field" style="margin:var(--sp6) 0 0">
+        <label id="menuPosLbl">Menu</label>
+        <div class="seg" role="group" aria-labelledby="menuPosLbl">
+          <button type="button" id="menuSide" onclick="setMenuPos('side')">Sur le côté</button>
+          <button type="button" id="menuTop" onclick="setMenuPos('top')">En haut</button>
+        </div>
+        <div class="mono-xs" style="margin-top:var(--sp3)">Sur ordinateur. Sur téléphone, la barre du bas reste.</div>
       </div>
 
       <!-- ÉDITION DU PROFIL -->

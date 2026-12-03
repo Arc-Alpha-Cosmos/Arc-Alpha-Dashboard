@@ -430,6 +430,7 @@ function renderNav(){
     </div>`).join("");
   navEl.innerHTML=html;
   applySidebarState();
+  renderTopNav(visibleGroups,favs);
 
   /* barre basse (mobile) : 4 acces directs + menu */
   const bb=document.getElementById("dashBottom");
@@ -690,4 +691,49 @@ function cmdkActivate(i){
   if(it.type==="tab")goToTab(it.id);
   else if(it.type==="member")openMemberProfile(it.id);
   else if(it.type==="debug")openDebug();
+}
+
+/* Menu en haut : reglage du navigateur (fenetre Compte), comme Verre / Mat.
+   Deux lignes : les categories, puis les onglets de la categorie ouverte.
+   La barre laterale reste la valeur par defaut. ?menu=haut ou ?menu=cote
+   dans l'adresse fixe le reglage (pratique pour partager un apercu). */
+function menuPref(){return uiPrefs.get("menuPos","side")==="top"?"top":"side";}
+function applyMenuPos(){
+  const top=menuPref()==="top";
+  document.body.classList.toggle("nav-top",top);
+  const s=document.getElementById("menuSide"),t=document.getElementById("menuTop");
+  if(s){s.classList.toggle("on",!top);s.setAttribute("aria-pressed",!top);}
+  if(t){t.classList.toggle("on",top);t.setAttribute("aria-pressed",top);}
+}
+function setMenuPos(v){
+  uiPrefs.set("menuPos",v==="top"?"top":"side");
+  applyMenuPos();
+  try{renderNav();}catch(e){}
+  toast(v==="top"?"Menu en haut":"Menu sur le côté","info");
+}
+try{const _mq=new URLSearchParams(location.search).get("menu");
+  if(_mq==="haut"||_mq==="top")uiPrefs.set("menuPos","top");
+  else if(_mq==="cote"||_mq==="side")uiPrefs.set("menuPos","side");}catch(e){}
+applyMenuPos();
+
+function topNavAlert(g){
+  return g.tabs.filter(t=>canViewTab(t)).some(t=>{const c=tabCount(t);return (c&&c.hot)||tabPulse(t);});
+}
+function renderTopNav(groups,favs){
+  const el=document.getElementById("dashTopNav");if(!el)return;
+  if(!session||!groups.length){el.innerHTML="";return;}
+  const active=groups.find(g=>g.id===_activeGroup)||groups[0];
+  const gBtns=groups.map(g=>`<button class="tn-g${g===active?" on":""}" onclick="selectGroup('${escJs(g.id)}')"${g===active?' aria-current="true"':""}>
+      <span class="ico">${groupIcon(g)}</span><span>${esc(g.label)}</span>${topNavAlert(g)?'<span class="tn-dot" title="Quelque chose t\'attend"></span>':""}</button>`).join("");
+  const favHtml=favs.length?`<span class="tn-favs"><span class="tn-favs-ico" title="Favoris">${navIconHtml("star")}</span>${favs.map(t=>
+      `<button class="tn-fv${t===_activeTab?" on":""}" onclick="dashTab('${escJs(t)}')" title="${esc(TAB_META[t].label)}" aria-label="${esc(TAB_META[t].label)} (favori)">${tabIcon(t)}</button>`).join("")}</span>`:"";
+  const tBtns=active.tabs.filter(t=>canViewTab(t)).map(t=>{
+    const c=tabCount(t), meta=TAB_META[t]||{label:t};
+    return `<button class="tn-t${t===_activeTab?" on":""}" data-tab="${esc(t)}" onclick="dashTab('${escJs(t)}')"${t===_activeTab?' aria-current="page"':""}>
+      <span class="ico">${tabIcon(t)}</span><span>${esc(meta.label)}</span>${c?`<span class="cnt${c.hot?" hot":""}">${c.n}</span>`:(tabPulse(t)?'<span class="tn-dot"></span>':"")}</button>`;
+  }).join("");
+  el.innerHTML=`<div class="tn-in"><div class="tn-row tn-groups">${gBtns}${favHtml}</div><div class="tn-row tn-tabs">${tBtns}</div></div>`;
+  lucideRefresh(el);
+  const on=el.querySelector(".tn-t.on");
+  if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){}
 }
