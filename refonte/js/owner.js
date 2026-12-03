@@ -5,7 +5,7 @@
    exclusif : verrouiller le site pour tout le monde, admins compris. Cote
    client on ne fait qu'allumer l'interface ; l'ecriture reelle du verrou est
    faite par le serveur avec la cle service_role. */
-const OWNER_FN=SUPA_URL+"/functions/v1/steam-owner";
+const OWNER_FN=SUPA_URL+"/functions/v1/super-action";
 const OWNER={active:false,token:null};
 function isOwner(){ return OWNER.active===true; }
 
