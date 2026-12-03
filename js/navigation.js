@@ -206,7 +206,7 @@ async function resetNavGroups(){
 
 const DEFAULT_NAV_GROUPS = [
   {id:"accueil", label:"Accueil", icon:"⌂", tabs:["overview","monespace"]},
-  {id:"gestion", label:"Gestion", icon:"▤", tabs:["roster","formations","entrainements","recrutements","reserve","blacklist","absences","reports","rapports"]},
+  {id:"gestion", label:"Gestion", icon:"▤", tabs:["roster","troopers","formations","entrainements","recrutements","reserve","blacklist","absences","reports","rapports"]},
   {id:"activite", label:"Activité", icon:"◈", tabs:["missions","cmd","polls","calendrier","stats"]},
   {id:"discipline", label:"Discipline", icon:"⚑", tabs:["blames","announce","reglement"]},
   {id:"ressources", label:"Ressources", icon:"▦", tabs:["documents","pantheon","personnages","tasks","historique","journal"]},
@@ -217,6 +217,7 @@ const TAB_META = {
   overview:{label:"Vue d'ensemble", icon:""},
   monespace:{label:"Mon espace", icon:"👤"},
   roster:{label:"Effectif", icon:""},
+  troopers:{label:"Effectif Troopers", icon:""},
   formations:{label:"Formations", icon:"🎓"},
   entrainements:{label:"Entraînements", icon:"🎯"},
   recrutements:{label:"Recrutements", icon:"📝"},
@@ -324,7 +325,7 @@ function canViewTab(tab){
 
 /* Icone par onglet (Lucide). TAB_META garde le champ `icon` pour le mode indien
    et la palette ; ici le nom d'icone de reference de chaque onglet. */
-const TAB_ICONS={overview:"layout-dashboard",monespace:"user",roster:"users",formations:"graduation-cap",
+const TAB_ICONS={overview:"layout-dashboard",monespace:"user",roster:"users",troopers:"shield-half",formations:"graduation-cap",
   entrainements:"target",recrutements:"file-pen-line",reserve:"shield",blacklist:"ban",absences:"clock",
   reports:"file-check",rapports:"file-text",missions:"swords",cmd:"radio",polls:"vote",blames:"alert-triangle",
   announce:"megaphone",reglement:"clipboard-list",personnages:"drama",pantheon:"landmark",documents:"folder",tasks:"check-square",
@@ -572,6 +573,7 @@ const TAB_RENDER={
   overview  :{fn:"renderOverview",  on:["members","blames","absences","reports","announces","cmdmissions","tasks"]},
   monespace :{fn:"renderMonEspace", on:["members","blames","reports","tasks","cmdmissions"]},
   roster    :{fn:"renderRoster",    on:["members","cmdmissions","formations"]},
+  troopers  :{fn:"renderTroopers",  on:[]},
   formations:{fn:"renderFormations",on:["formations","members"]},
   entrainements:{fn:"renderEntrainements",on:["activites","members"]},
   recrutements:{fn:"renderRecrutements",on:["config"]},
