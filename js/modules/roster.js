@@ -247,7 +247,7 @@ function renderRoster(){
     return `<tr class="row-link" onclick="rowOpen(event,'${escJs(m.id)}')">
       <td>${gradeCell}</td>
       <td><div style="display:flex;align-items:center;gap:.6rem">
-        <span class="grade-avatar" style="--gc:${GRADE_COLORS[m.grade||'ARC']}">${(m.matricule||'?').replace(/[^A-Z0-9]/gi,'').slice(-2).toUpperCase()}</span>
+        <span class="grade-avatar" data-g="${esc(m.grade||'ARC')}" style="--gc:${GRADE_COLORS[m.grade||'ARC']}">${(m.matricule||'?').replace(/[^A-Z0-9]/gi,'').slice(-2).toUpperCase()}</span>
         <span class="mat">${esc(m.matricule)||"-"}</span>
       </div></td>
       <td class="nm nm-link" tabindex="0" role="button" onkeydown="if(event.key==='Enter')this.click()" onclick="openMemberProfile('${escJs(m.id)}')" title="Voir la fiche complète">${esc(m.nom)||"-"}</td>
