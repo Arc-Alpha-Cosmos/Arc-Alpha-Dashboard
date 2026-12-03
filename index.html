@@ -1,7 +1,14 @@
 <!DOCTYPE html>
+<!--
+  ARC ALPHA - Centre de commandement
+  (c) 2026 nepko. Tous droits réservés.
+  Ce site, son code, ses textes et ses images sont la propriété de nepko.
+  Toute copie, reproduction ou réutilisation, totale ou partielle, sans
+  l'accord écrit du propriétaire est interdite (CPI, art. L122-4).
+-->
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="author" content="nepko"><meta name="copyright" content="(c) 2026 nepko. Tous droits réservés."><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ARC ALPHA - Centre de Commandement</title>
 <script>addEventListener("DOMContentLoaded",function(){try{var v=getComputedStyle(document.documentElement).getPropertyValue("--logo");var i=v.indexOf("data:");if(i<0)return;var u=v.substring(i);var q=String.fromCharCode(34),a=String.fromCharCode(39);var e=u.length;for(var k=0;k<u.length;k++){var c=u.charAt(k);if(c===q||c===a||c===")"){e=k;break;}}var l=document.createElement("link");l.rel="icon";l.type="image/png";l.href=u.substring(0,e);document.head.appendChild(l);}catch(err){}});</script>
 <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -369,10 +376,14 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;
 .emb-core{position:relative;z-index:3;width:200px;height:200px;animation:floaty 6s var(--e-io) infinite;
   filter:drop-shadow(0 0 24px rgba(0,229,255,.3))}
 .emb-core img{width:100%;height:100%;object-fit:contain}
-.emb-data{position:absolute;font-family:var(--fm);font-size:.6rem;color:var(--ac);letter-spacing:.1em;
-  text-transform:uppercase;opacity:.7;animation:pulse 4s var(--e-io) infinite;font-variant-numeric:tabular-nums}
-.emb-data.d1{top:8%;right:2%}.emb-data.d2{bottom:14%;right:-2%}
-.emb-data.d3{top:46%;left:-6%}.emb-data.d4{bottom:30%;left:0%}
+.emb-data{position:absolute;display:flex;flex-direction:column;gap:3px;padding:2px 0 2px 10px;border-left:1px solid rgba(0,229,255,.45);
+  font-family:var(--fm);text-transform:uppercase;letter-spacing:.14em;font-variant-numeric:tabular-nums;animation:pulse 4s var(--e-io) infinite}
+.emb-data .k{font-size:.58rem;color:var(--dm)}
+.emb-data .v{font-size:.76rem;font-weight:600;color:var(--ac);text-shadow:0 0 10px rgba(0,229,255,.35)}
+.emb-data.d1,.emb-data.d2{right:0;align-items:flex-end;text-align:right;padding:2px 10px 2px 0;border-left:none;border-right:1px solid rgba(0,229,255,.45)}
+.emb-data.d3,.emb-data.d4{left:0}
+.emb-data.d1,.emb-data.d3{top:3%}.emb-data.d2,.emb-data.d4{bottom:3%}
+.emb-data.d2{animation-delay:1s}.emb-data.d3{animation-delay:2s}.emb-data.d4{animation-delay:3s}
 
 .grid{display:grid;gap:var(--sp6)}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
@@ -1896,33 +1907,34 @@ nav{background:var(--lg-spec),rgba(8,11,18,.78)}
     <div class="hero-visual">
       <div class="emb-scene">
         <div class="ering r1"></div><div class="ering r2"></div><div class="ering r3"></div>
-        <div class="emb-core"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(0,229,255,.5))">
+        <div class="emb-core"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblème ARC Alpha" style="width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(0,229,255,.45))">
   <defs>
-    <linearGradient id="eg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0088aa"/></linearGradient>
-    <linearGradient id="eg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgba(0,229,255,.15)"/><stop offset="100%" stop-color="rgba(0,229,255,.04)"/></linearGradient>
+    <linearGradient id="eg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7ff3ff"/><stop offset="55%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#007a99"/></linearGradient>
+    <radialGradient id="eg2" cx="50%" cy="42%" r="62%"><stop offset="0%" stop-color="rgba(0,229,255,.22)"/><stop offset="70%" stop-color="rgba(0,229,255,.05)"/><stop offset="100%" stop-color="rgba(0,229,255,.02)"/></radialGradient>
+    <linearGradient id="eg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#b8f8ff"/><stop offset="100%" stop-color="#00d0ee"/></linearGradient>
   </defs>
-  <circle cx="100" cy="100" r="96" stroke="url(#eg1)" stroke-width="1.5" fill="none" opacity=".6"/>
-  <circle cx="100" cy="100" r="90" stroke="#00e5ff" stroke-width=".5" fill="none" opacity=".25"/>
-  <g stroke="#00e5ff" stroke-width="1" opacity=".5">
-    <line x1="100" y1="4" x2="100" y2="12"/><line x1="100" y1="188" x2="100" y2="196"/>
-    <line x1="4" y1="100" x2="12" y2="100"/><line x1="188" y1="100" x2="196" y2="100"/>
+  <circle cx="100" cy="100" r="95" stroke="url(#eg1)" stroke-width="1.2" opacity=".55"/>
+  <g stroke="#00e5ff" stroke-width="1.2" stroke-linecap="round" opacity=".6">
+    <line x1="100" y1="2" x2="100" y2="9"/><line x1="100" y1="191" x2="100" y2="198"/>
+    <line x1="2" y1="100" x2="9" y2="100"/><line x1="191" y1="100" x2="198" y2="100"/>
   </g>
-  <polygon points="100,20 168,60 168,140 100,180 32,140 32,60" stroke="url(#eg1)" stroke-width="2" fill="url(#eg2)"/>
-  <polygon points="100,38 152,68 152,132 100,162 48,132 48,68" stroke="#00e5ff" stroke-width="1" fill="rgba(0,229,255,.04)" opacity=".6"/>
-  <line x1="100" y1="30" x2="100" y2="170" stroke="#00e5ff" stroke-width=".6" opacity=".2"/>
-  <line x1="30" y1="100" x2="170" y2="100" stroke="#00e5ff" stroke-width=".6" opacity=".2"/>
-  <polygon points="100,72 122,100 100,128 78,100" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0,229,255,.1)"/>
-  <polygon points="100,84 112,100 100,116 88,100" fill="#00e5ff" opacity=".8"/>
-  <text x="100" y="96" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="18" fill="#00e5ff" letter-spacing="4">ARC</text>
-  <text x="100" y="148" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="11" fill="#e9eef7" letter-spacing="5">ALPHA</text>
-  <text x="100" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#3a4254" letter-spacing="2">SOL-GEN-II</text>
-  <circle cx="100" cy="22" r="2.5" fill="#00e5ff" opacity=".8"/>
-  <circle cx="100" cy="178" r="2.5" fill="#00e5ff" opacity=".8"/>
+  <polygon points="100,16 172.7,58 172.7,142 100,184 27.3,142 27.3,58" stroke="url(#eg1)" stroke-width="2" stroke-linejoin="round" fill="url(#eg2)"/>
+  <polygon points="100,28 162.4,64 162.4,136 100,172 37.6,136 37.6,64" stroke="#00e5ff" stroke-width=".8" stroke-linejoin="round" opacity=".45"/>
+  <g stroke="#00e5ff" stroke-width=".8" stroke-linecap="round" opacity=".55">
+    <line x1="70" y1="68" x2="82" y2="68"/><line x1="118" y1="68" x2="130" y2="68"/>
+  </g>
+  <polygon points="100,52 114,68 100,84 86,68" stroke="#00e5ff" stroke-width="1.4" stroke-linejoin="round" fill="rgba(0,229,255,.12)"/>
+  <polygon points="100,60 107,68 100,76 93,68" fill="#00e5ff" opacity=".9"/>
+  <text x="102.5" y="115" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="25" fill="url(#eg3)" letter-spacing="5">ARC</text>
+  <g stroke="#00e5ff" stroke-width=".7" opacity=".4"><line x1="74" y1="126" x2="95" y2="126"/><line x1="105" y1="126" x2="126" y2="126"/></g>
+  <circle cx="100" cy="126" r="1.6" fill="#00e5ff" opacity=".8"/>
+  <text x="102.75" y="144" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="10.5" fill="#e9eef7" letter-spacing="5.5">ALPHA</text>
+  <text x="100.7" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" font-weight="500" fill="#93a3bd" letter-spacing="1.4">SOL-GEN-II</text>
 </svg></div>
-        <div class="emb-data d1">[ STATUS: ACTIVE ]</div>
-        <div class="emb-data d2">[ UNITÉ: 100 ]</div>
-        <div class="emb-data d3">[ CLEARANCE: OMEGA ]</div>
-        <div class="emb-data d4">[ ORIGIN: TIPOCA ]</div>
+        <div class="emb-data d1"><span class="k">Status</span><span class="v">Active</span></div>
+        <div class="emb-data d2"><span class="k">Unité</span><span class="v">100</span></div>
+        <div class="emb-data d3"><span class="k">Clearance</span><span class="v">Omega</span></div>
+        <div class="emb-data d4"><span class="k">Origin</span><span class="v">Tipoca</span></div>
       </div>
     </div>
   </div>
@@ -15062,5 +15074,37 @@ document.addEventListener("keydown",e=>{
   if(open.length){open[open.length-1].classList.remove("show");return;}
   if(_chatOpen)toggleChatPanel();
 });
+</script>
+<script>
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés.
+   Protection contre la copie : dissuasive (un navigateur recoit toujours le
+   code pour afficher la page). Le proprietaire connecte par Steam n'est pas
+   bloque. La selection de texte reste permise (matricules, liens). */
+(function(){
+  var MSG="Ce site est la propriété de nepko (ARC Alpha). Vous ne pouvez pas copier ce site, son code ou ses contenus sans l'accord du propriétaire.";
+  function proprio(){try{return typeof isOwner==="function"&&isOwner();}catch(e){return false;}}
+  var dernier=0;
+  function avertir(){
+    var n=Date.now(); if(n-dernier<1500)return; dernier=n;
+    try{ if(typeof toast==="function"){toast("Copie interdite : ce site appartient à nepko. Aucune reproduction sans son accord.","error");return;} }catch(e){}
+  }
+  function editable(t){return t&&t.closest&&t.closest("input,textarea,select,[contenteditable=''],[contenteditable='true']");}
+  document.addEventListener("contextmenu",function(e){ if(proprio()||editable(e.target))return; e.preventDefault(); avertir(); });
+  document.addEventListener("keydown",function(e){
+    if(proprio())return;
+    var c=e.code||"", ctl=e.ctrlKey||e.metaKey;
+    var bloque=e.key==="F12"
+      ||(ctl&&!e.shiftKey&&!e.altKey&&(c==="KeyU"||c==="KeyS"))
+      ||(ctl&&e.shiftKey&&(c==="KeyI"||c==="KeyJ"||c==="KeyC"))
+      ||(e.metaKey&&e.altKey&&(c==="KeyI"||c==="KeyJ"||c==="KeyC"||c==="KeyU"));
+    if(!bloque)return;
+    e.preventDefault(); e.stopPropagation(); avertir();
+  },true);
+  document.addEventListener("dragstart",function(e){ if(!proprio()&&e.target&&e.target.tagName==="IMG")e.preventDefault(); });
+  try{
+    console.log("%cSTOP","color:#ff3b5c;font:700 46px sans-serif");
+    console.log("%c"+MSG+"\nToute reproduction, totale ou partielle, sans consentement est illicite (Code de la propriété intellectuelle, art. L122-4).","color:#e9eef7;font:600 14px sans-serif;line-height:1.5");
+  }catch(e){}
+})();
 </script>
 </body></html>

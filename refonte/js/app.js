@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Demarrage, session, vitrine, maintenance, raccourcis clavier. */
 window.addEventListener("DOMContentLoaded",async()=>{
   clearLegacyAssistant();

@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module reports. */
 function prevWeek(){reportWeekOffset--;renderReports();}
 function nextWeek(){if(reportWeekOffset<0){reportWeekOffset++;renderReports();}}

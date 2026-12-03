@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Mode proprietaire (owner), verifie cote serveur par Steam.
    Le droit ne vient jamais d'un mot de passe ni d'une colonne role : il vient
    d'une connexion Steam controlee par l'Edge Function steam-owner, qui ne

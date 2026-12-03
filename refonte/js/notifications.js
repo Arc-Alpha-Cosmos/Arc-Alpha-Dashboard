@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - centre de notifications.
    Rien n'est stocke en base : les notifications sont deduites des donnees deja
    chargees (taches, rapports, comptes rendus, messages, annonces, promotions),

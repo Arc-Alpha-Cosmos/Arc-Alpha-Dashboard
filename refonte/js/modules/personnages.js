@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module personnages. */
 const PERSO_GRADE_COLORS={MJR:"#ff8a3d",CPT:"#ff3b5c",LTN:"#6f9bff"};
 const PERSO_GRADE_RANK={MJR:3,CPT:2,LTN:1};

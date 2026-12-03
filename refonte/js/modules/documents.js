@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module documents. */
 function openDocModal(){
   if(!canEdit("documents")){toast("Accès insuffisant","error");return;}

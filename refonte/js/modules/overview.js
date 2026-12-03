@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module overview. */
 function renderOverview(){
   if(_cmdMode){ renderCmdMode(); try{renderOvCmdm();renderOvKpis();}catch(e){} return; }

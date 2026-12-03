@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module pantheon.
    Les Commandants-Marechaux de l'unite : celui en fonction, et ceux qui l'ont
    ete. Stockage dans arc_config, cle « pantheon » ({entries:[...]}), comme

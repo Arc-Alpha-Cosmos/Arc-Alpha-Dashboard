@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module historique.
    Timeline de arc_activity (texte libre). La categorie est deduite du texte
    par mots-cles : c'est fragile par nature, et la colonne `type` proposee

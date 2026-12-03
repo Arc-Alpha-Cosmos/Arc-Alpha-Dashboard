@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Etat en memoire, index des membres, droits, regles metier (rapports, promotions). */
 let _midxRef=null,_midxLen=-1,_midx=new Map();
 function memberIndex(){

@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module chat. */
 let _chatOpen=false,_chatWith=null,_chatPollTimer=null,_chatBadgeTimer=null,_chatLastCount=-1,_chatPrevUnread=0;
 function chatSmartTime(dateStr){

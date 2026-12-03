@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module indian. */
 const IND_KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
 const IND_EMOJI  = ["🇮🇳","🐘","🛺","🥘","🫓","🍛","🪕","🐅","🙏","🌶️","🫖","🦚"];

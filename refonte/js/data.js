@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Acces aux donnees : Supabase, authentification, synchronisation. Ce fichier reste tel quel. */
 const ROLE_BADGES={admin:"⚙ ADMIN",amiraute:"★ AMIRAUTÉ",brs:"◉ BRS",member:"● MEMBRE"};
 const ROLE_COLORS={admin:"var(--or)",amiraute:"var(--ye)",brs:"#7c5cff",member:"var(--ac)"};

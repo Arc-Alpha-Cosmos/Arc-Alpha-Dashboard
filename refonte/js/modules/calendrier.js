@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module calendrier.
    Un seul calendrier pour ce que les autres onglets datent deja : absences,
    fin de semaine des rapports (dimanche) et blame automatique (mardi), missions

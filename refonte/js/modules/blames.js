@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module blames. */
 const BLAME_MAX_LEVEL=3;
 function activeBlameCount(memberId){

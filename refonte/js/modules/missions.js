@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module missions. */
 /* Bibliothèque de départ. Elle n'est PAS affichée depuis ici : le bouton
    « Charger la bibliothèque de départ » l'écrit en base, et les missions

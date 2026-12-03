@@ -1,17 +1,24 @@
 <!DOCTYPE html>
+<!--
+  ARC ALPHA - Centre de commandement
+  (c) 2026 nepko. Tous droits réservés.
+  Ce site, son code, ses textes et ses images sont la propriété de nepko.
+  Toute copie, reproduction ou réutilisation, totale ou partielle, sans
+  l'accord écrit du propriétaire est interdite (CPI, art. L122-4).
+-->
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="author" content="nepko"><meta name="copyright" content="(c) 2026 nepko. Tous droits réservés."><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ARC ALPHA - Centre de Commandement</title>
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/variables.css?v=202612031348">
-<link rel="stylesheet" href="css/layout.css?v=202612031348">
-<link rel="stylesheet" href="css/components.css?v=202612031348">
-<link rel="stylesheet" href="css/responsive.css?v=202612031348">
-<link rel="stylesheet" href="css/glass.css?v=202612031348">
-<link rel="stylesheet" href="css/pantheon.css?v=202612031348">
+<link rel="stylesheet" href="css/variables.css?v=202612031356">
+<link rel="stylesheet" href="css/layout.css?v=202612031356">
+<link rel="stylesheet" href="css/components.css?v=202612031356">
+<link rel="stylesheet" href="css/responsive.css?v=202612031356">
+<link rel="stylesheet" href="css/glass.css?v=202612031356">
+<link rel="stylesheet" href="css/pantheon.css?v=202612031356">
 <script>/* apparence posee avant le premier affichage, pour eviter un flash mat puis verre */
 try{var _lk=JSON.parse(localStorage.getItem("arcui_look")||'"glass"');var _rt=window.matchMedia&&matchMedia("(prefers-reduced-transparency: reduce)").matches;
 if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e){document.documentElement.classList.add("glass-on");}</script>
@@ -108,33 +115,34 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
     <div class="hero-visual">
       <div class="emb-scene">
         <div class="ering r1"></div><div class="ering r2"></div><div class="ering r3"></div>
-        <div class="emb-core"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(0,229,255,.5))">
+        <div class="emb-core"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblème ARC Alpha" style="width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(0,229,255,.45))">
   <defs>
-    <linearGradient id="eg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0088aa"/></linearGradient>
-    <linearGradient id="eg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgba(0,229,255,.15)"/><stop offset="100%" stop-color="rgba(0,229,255,.04)"/></linearGradient>
+    <linearGradient id="eg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7ff3ff"/><stop offset="55%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#007a99"/></linearGradient>
+    <radialGradient id="eg2" cx="50%" cy="42%" r="62%"><stop offset="0%" stop-color="rgba(0,229,255,.22)"/><stop offset="70%" stop-color="rgba(0,229,255,.05)"/><stop offset="100%" stop-color="rgba(0,229,255,.02)"/></radialGradient>
+    <linearGradient id="eg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#b8f8ff"/><stop offset="100%" stop-color="#00d0ee"/></linearGradient>
   </defs>
-  <circle cx="100" cy="100" r="96" stroke="url(#eg1)" stroke-width="1.5" fill="none" opacity=".6"/>
-  <circle cx="100" cy="100" r="90" stroke="#00e5ff" stroke-width=".5" fill="none" opacity=".25"/>
-  <g stroke="#00e5ff" stroke-width="1" opacity=".5">
-    <line x1="100" y1="4" x2="100" y2="12"/><line x1="100" y1="188" x2="100" y2="196"/>
-    <line x1="4" y1="100" x2="12" y2="100"/><line x1="188" y1="100" x2="196" y2="100"/>
+  <circle cx="100" cy="100" r="95" stroke="url(#eg1)" stroke-width="1.2" opacity=".55"/>
+  <g stroke="#00e5ff" stroke-width="1.2" stroke-linecap="round" opacity=".6">
+    <line x1="100" y1="2" x2="100" y2="9"/><line x1="100" y1="191" x2="100" y2="198"/>
+    <line x1="2" y1="100" x2="9" y2="100"/><line x1="191" y1="100" x2="198" y2="100"/>
   </g>
-  <polygon points="100,20 168,60 168,140 100,180 32,140 32,60" stroke="url(#eg1)" stroke-width="2" fill="url(#eg2)"/>
-  <polygon points="100,38 152,68 152,132 100,162 48,132 48,68" stroke="#00e5ff" stroke-width="1" fill="rgba(0,229,255,.04)" opacity=".6"/>
-  <line x1="100" y1="30" x2="100" y2="170" stroke="#00e5ff" stroke-width=".6" opacity=".2"/>
-  <line x1="30" y1="100" x2="170" y2="100" stroke="#00e5ff" stroke-width=".6" opacity=".2"/>
-  <polygon points="100,72 122,100 100,128 78,100" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0,229,255,.1)"/>
-  <polygon points="100,84 112,100 100,116 88,100" fill="#00e5ff" opacity=".8"/>
-  <text x="100" y="96" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="18" fill="#00e5ff" letter-spacing="4">ARC</text>
-  <text x="100" y="148" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="11" fill="#e9eef7" letter-spacing="5">ALPHA</text>
-  <text x="100" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#3a4254" letter-spacing="2">SOL-GEN-II</text>
-  <circle cx="100" cy="22" r="2.5" fill="#00e5ff" opacity=".8"/>
-  <circle cx="100" cy="178" r="2.5" fill="#00e5ff" opacity=".8"/>
+  <polygon points="100,16 172.7,58 172.7,142 100,184 27.3,142 27.3,58" stroke="url(#eg1)" stroke-width="2" stroke-linejoin="round" fill="url(#eg2)"/>
+  <polygon points="100,28 162.4,64 162.4,136 100,172 37.6,136 37.6,64" stroke="#00e5ff" stroke-width=".8" stroke-linejoin="round" opacity=".45"/>
+  <g stroke="#00e5ff" stroke-width=".8" stroke-linecap="round" opacity=".55">
+    <line x1="70" y1="68" x2="82" y2="68"/><line x1="118" y1="68" x2="130" y2="68"/>
+  </g>
+  <polygon points="100,52 114,68 100,84 86,68" stroke="#00e5ff" stroke-width="1.4" stroke-linejoin="round" fill="rgba(0,229,255,.12)"/>
+  <polygon points="100,60 107,68 100,76 93,68" fill="#00e5ff" opacity=".9"/>
+  <text x="102.5" y="115" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="25" fill="url(#eg3)" letter-spacing="5">ARC</text>
+  <g stroke="#00e5ff" stroke-width=".7" opacity=".4"><line x1="74" y1="126" x2="95" y2="126"/><line x1="105" y1="126" x2="126" y2="126"/></g>
+  <circle cx="100" cy="126" r="1.6" fill="#00e5ff" opacity=".8"/>
+  <text x="102.75" y="144" text-anchor="middle" font-family="Syncopate,sans-serif" font-weight="700" font-size="10.5" fill="#e9eef7" letter-spacing="5.5">ALPHA</text>
+  <text x="100.7" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" font-weight="500" fill="#93a3bd" letter-spacing="1.4">SOL-GEN-II</text>
 </svg></div>
-        <div class="emb-data d1">[ STATUS: ACTIVE ]</div>
-        <div class="emb-data d2">[ UNITÉ: 100 ]</div>
-        <div class="emb-data d3">[ CLEARANCE: OMEGA ]</div>
-        <div class="emb-data d4">[ ORIGIN: TIPOCA ]</div>
+        <div class="emb-data d1"><span class="k">Status</span><span class="v">Active</span></div>
+        <div class="emb-data d2"><span class="k">Unité</span><span class="v">100</span></div>
+        <div class="emb-data d3"><span class="k">Clearance</span><span class="v">Omega</span></div>
+        <div class="emb-data d4"><span class="k">Origin</span><span class="v">Tipoca</span></div>
       </div>
     </div>
   </div>
@@ -2439,39 +2447,40 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
   <div class="foot-bar"><span>// ARC ALPHA - CLASSIFIED OMEGA</span><span><span class="on-dot"></span>OPÉRATIONNEL</span></div>
 </footer>
 <div id="globalTooltip"></div>
-<script src="js/utils.js?v=202612031348"></script>
-<script src="js/data.js?v=202612031348"></script>
-<script src="js/state.js?v=202612031348"></script>
-<script src="js/navigation.js?v=202612031348"></script>
-<script src="js/modules/overview.js?v=202612031348"></script>
-<script src="js/modules/cmd.js?v=202612031348"></script>
-<script src="js/modules/roster.js?v=202612031348"></script>
-<script src="js/modules/formations.js?v=202612031348"></script>
-<script src="js/modules/entrainements.js?v=202612031348"></script>
-<script src="js/modules/blames.js?v=202612031348"></script>
-<script src="js/modules/absences.js?v=202612031348"></script>
-<script src="js/modules/reports.js?v=202612031348"></script>
-<script src="js/modules/rapports.js?v=202612031348"></script>
-<script src="js/modules/missions.js?v=202612031348"></script>
-<script src="js/modules/announces.js?v=202612031348"></script>
-<script src="js/modules/reglement.js?v=202612031348"></script>
-<script src="js/modules/documents.js?v=202612031348"></script>
-<script src="js/modules/personnages.js?v=202612031348"></script>
-<script src="js/modules/tasks.js?v=202612031348"></script>
-<script src="js/modules/polls.js?v=202612031348"></script>
-<script src="js/modules/chat.js?v=202612031348"></script>
-<script src="js/modules/monespace.js?v=202612031348"></script>
-<script src="js/modules/admin.js?v=202612031348"></script>
-<script src="js/modules/journal.js?v=202612031348"></script>
-<script src="js/modules/debug.js?v=202612031348"></script>
-<script src="js/modules/discord.js?v=202612031348"></script>
-<script src="js/modules/recrutements.js?v=202612031348"></script>
-<script src="js/modules/indian.js?v=202612031348"></script>
-<script src="js/modules/calendrier.js?v=202612031348"></script>
-<script src="js/modules/stats.js?v=202612031348"></script>
-<script src="js/modules/historique.js?v=202612031348"></script>
-<script src="js/modules/pantheon.js?v=202612031348"></script>
-<script src="js/notifications.js?v=202612031348"></script>
-<script src="js/owner.js?v=202612031348"></script>
-<script src="js/app.js?v=202612031348"></script>
+<script src="js/utils.js?v=202612031356"></script>
+<script src="js/data.js?v=202612031356"></script>
+<script src="js/state.js?v=202612031356"></script>
+<script src="js/navigation.js?v=202612031356"></script>
+<script src="js/modules/overview.js?v=202612031356"></script>
+<script src="js/modules/cmd.js?v=202612031356"></script>
+<script src="js/modules/roster.js?v=202612031356"></script>
+<script src="js/modules/formations.js?v=202612031356"></script>
+<script src="js/modules/entrainements.js?v=202612031356"></script>
+<script src="js/modules/blames.js?v=202612031356"></script>
+<script src="js/modules/absences.js?v=202612031356"></script>
+<script src="js/modules/reports.js?v=202612031356"></script>
+<script src="js/modules/rapports.js?v=202612031356"></script>
+<script src="js/modules/missions.js?v=202612031356"></script>
+<script src="js/modules/announces.js?v=202612031356"></script>
+<script src="js/modules/reglement.js?v=202612031356"></script>
+<script src="js/modules/documents.js?v=202612031356"></script>
+<script src="js/modules/personnages.js?v=202612031356"></script>
+<script src="js/modules/tasks.js?v=202612031356"></script>
+<script src="js/modules/polls.js?v=202612031356"></script>
+<script src="js/modules/chat.js?v=202612031356"></script>
+<script src="js/modules/monespace.js?v=202612031356"></script>
+<script src="js/modules/admin.js?v=202612031356"></script>
+<script src="js/modules/journal.js?v=202612031356"></script>
+<script src="js/modules/debug.js?v=202612031356"></script>
+<script src="js/modules/discord.js?v=202612031356"></script>
+<script src="js/modules/recrutements.js?v=202612031356"></script>
+<script src="js/modules/indian.js?v=202612031356"></script>
+<script src="js/modules/calendrier.js?v=202612031356"></script>
+<script src="js/modules/stats.js?v=202612031356"></script>
+<script src="js/modules/historique.js?v=202612031356"></script>
+<script src="js/modules/pantheon.js?v=202612031356"></script>
+<script src="js/notifications.js?v=202612031356"></script>
+<script src="js/owner.js?v=202612031356"></script>
+<script src="js/protection.js?v=202612031356"></script>
+<script src="js/app.js?v=202612031356"></script>
 </body></html>

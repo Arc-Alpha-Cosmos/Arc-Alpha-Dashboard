@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module cmd. */
 function getCmdTotal(memberId){
   return state.cmdmissions.filter(c=>c.member_id==memberId).reduce((s,c)=>s+parseFloat(c.points||0),0);

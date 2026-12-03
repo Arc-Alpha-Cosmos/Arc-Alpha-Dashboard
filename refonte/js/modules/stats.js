@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module statistiques.
    Graphiques en SVG, sans bibliotheque, calcules sur les donnees deja en
    memoire. Les semaines figees (reportWeeks) servent de source quand elles

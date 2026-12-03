@@ -1,3 +1,4 @@
+/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Navigation : vues publiques, groupes et onglets du dashboard, palette Ctrl+K. */
 function nav(view){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
