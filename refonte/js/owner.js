@@ -34,11 +34,14 @@ async function ownerHandleReturn(){
   try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}
   if(r&&r.owner&&r.token){
     OWNER.active=true;OWNER.token=r.token;
+    if(!Auth.ok()){ try{Auth.grantOwner();}catch(e){} }
     applySiteLock();
+    try{renderDashboard();}catch(e){}
     try{updateNavUI();}catch(e){}
     try{applyPermissionsUI();}catch(e){}
     try{renderNav();}catch(e){}
     try{renderContent();}catch(e){}
+    try{nav("dashboard");}catch(e){}
     try{toast("Mode proprietaire actif","success");}catch(e){}
     return true;
   }

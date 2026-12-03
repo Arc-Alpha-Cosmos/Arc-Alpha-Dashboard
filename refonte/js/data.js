@@ -228,6 +228,7 @@ const Auth=(function(){
   let cred=null;      // {uh,ph} : empreintes servant de jeton
   let row=null;      // dernière ligne arc_users connue
   let verified=false; // vrai seulement après un contrôle réussi des identifiants
+  let ownerFlag=false; // session proprietaire (Steam), sans compte arc_users
 
   function readStored(){
     try{
@@ -292,16 +293,27 @@ const Auth=(function(){
     blessed=s;session=s;
     return s;
   }
+  function grantOwner(){
+    ownerFlag=true;verified=true;cred=null;row=null;
+    const s={user:"PROPRIETAIRE",role:"owner",userId:null,userHash:"",memberId:null,grade:"ADMIN"};
+    ["user","role","userId","userHash","memberId","grade"].forEach(k=>{
+      try{Object.defineProperty(s,k,{value:s[k],writable:false,configurable:false,enumerable:true});}catch(e){}
+    });
+    try{Object.freeze(s);}catch(e){}
+    blessed=s;session=s;
+    return s;
+  }
   function stamp(){ return blessed?(blessed.role+"|"+blessed.grade+"|"+blessed.user+"|"+blessed.memberId):""; }
   function reseal(){ const b=stamp(); if(!row)return false; bless(row); return stamp()!==b; }
 
-  function destroy(){ blessed=null;cred=null;row=null;verified=false;session=null;writeStored(); }
+  function destroy(){ ownerFlag=false;blessed=null;cred=null;row=null;verified=false;session=null;writeStored(); }
   function ok(){ return blessed!==null&&session===blessed; }
 
   /* Contrôle synchrone, sans requête : remet la session bénie en place si
      quelque chose l'a remplacée, et efface toute session inventée alors
      qu'aucun identifiant n'a été présenté. */
   function integrity(){
+    if(ownerFlag){ if(session!==blessed){session=blessed;} return; }
     if(!cred||!verified){
       if(session!==null){
         session=null;blessed=null;
@@ -385,7 +397,7 @@ const Auth=(function(){
   function account(){ return row?{id:row.id,user_hash:row.user_hash,display:row.display,role:row.role,member_id:row.member_id,grade:row.grade}:null; }
 
   /* gelé : on ne remplace pas une fonction de ce module depuis la console. */
-  return Object.freeze({restore,login,watch,integrity,ok,destroy,syncGrade,setPass,setRow,account,proof});
+  return Object.freeze({restore,login,watch,integrity,ok,destroy,syncGrade,setPass,setRow,account,proof,grantOwner});
 })();
 
 /* Pose le rôle d'un compte par la fonction SQL arc_set_role, qui vérifie en
