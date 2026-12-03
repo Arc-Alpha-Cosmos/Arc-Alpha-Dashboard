@@ -42,6 +42,7 @@ async function ownerHandleReturn(){
     try{toast("Mode proprietaire actif","success");}catch(e){}
     return true;
   }
+  if(r&&r.owner===false){ try{toast("Compte Steam non reconnu","error");}catch(e){} }
   return false;
 }
 
