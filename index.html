@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
   ARC ALPHA - Centre de commandement
   (c) 2026 nepko. Tous droits réservés.
@@ -1492,10 +1492,10 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
           Modifier mon profil
         </button>
         <div id="profileEditForm" style="display:none;margin-top:1rem">
+          <p class="mono-xs" style="color:var(--dm);margin:0 0 .6rem">Connecté avec Steam : tu peux modifier ton profil à tout moment, sans mot de passe.</p>
           <div class="field"><label>Nouvel identifiant</label><input type="text" id="peUser" placeholder="Laisser vide pour ne pas changer"></div>
-          <div class="field"><label>Nouveau mot de passe</label><input type="password" id="pePass" placeholder="Laisser vide pour ne pas changer"></div>
+          <div class="field"><label>Nouveau mot de passe (facultatif)</label><input type="password" id="pePass" placeholder="Laisser vide pour ne pas changer"></div>
           <div class="field"><label>Confirmer le nouveau mot de passe</label><input type="password" id="pePassConf" placeholder="••••••"></div>
-          <div class="field" style="border-top:1px solid var(--ln);padding-top:.8rem;margin-top:.8rem"><label class="c-or">Mot de passe actuel (obligatoire)</label><input type="password" id="peOldPass" placeholder="Vérification de sécurité"></div>
           <div id="profileEditErr" class="form-err" style="display:none"></div>
           <button class="btn btn-primary" style="width:100%" onclick="saveProfileEdit()">Enregistrer les modifications</button>
         </div>
@@ -2536,7 +2536,7 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
 <script src="js/modules/polls.js?v=202612040100"></script>
 <script src="js/modules/chat.js?v=202612040100"></script>
 <script src="js/modules/monespace.js?v=202612040100"></script>
-<script src="js/modules/admin.js?v=202612040100"></script>
+<script src="js/modules/admin.js?v=202612060003"></script>
 <script src="js/modules/journal.js?v=202612040100"></script>
 <script src="js/modules/debug.js?v=202612040100"></script>
 <script src="js/modules/discord.js?v=202612040100"></script>
@@ -2552,3 +2552,4 @@ if(_lk!=="mat"&&!_rt)document.documentElement.classList.add("glass-on");}catch(e
 <script src="js/app.js?v=202612040100"></script>
 <script src="js/steam-account.js?v=202612050002"></script>
 </body></html>
+
