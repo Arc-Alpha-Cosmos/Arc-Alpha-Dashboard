@@ -444,6 +444,17 @@ function renderRecrutements(){
     if(p)p.textContent=`${s.infos.length} information${s.infos.length>1?"s":""} · `
       +`${s.notes.length} épreuve${s.notes.length>1?"s":""} · ${tot}`
       +(s.essais?" · numéro d'essai":"")+" · commentaire";
+    if(b){
+      let dEl=document.getElementById(bid+"Draft");
+      if(droit&&recHasDraft(k)){
+        if(!dEl){ dEl=document.createElement("div"); dEl.id=bid+"Draft";
+          dEl.style.cssText="margin-top:.5rem;font-size:.72rem;font-family:var(--fm);color:#ffb37a;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap";
+          b.parentNode.insertBefore(dEl,b.nextSibling); }
+        dEl.innerHTML="<span>✎ Brouillon en cours</span>"
+          +"<a onclick=\"openRecModal('"+k+"')\" style=\"color:var(--ac);cursor:pointer;text-decoration:underline\">Reprendre</a>"
+          +"<a onclick=\"recDeleteDraft('"+k+"')\" style=\"color:var(--rd);cursor:pointer;text-decoration:underline\">Supprimer</a>";
+      } else if(dEl){ dEl.remove(); }
+    }
   });
   const nr=document.getElementById("recNoRight");
   if(nr)nr.style.display=droit?"none":"";
@@ -566,8 +577,76 @@ function openRecModal(kind){
   const me=sessionMember();
   const f=document.getElementById("rec_formateur");
   if(f&&me&&me.matricule)f.value=me.matricule;
+  recRestoreDraft(kind);
   recTotal();
+  recAttachDraftAutosave();
+  recRenderDraftBar(kind);
   document.getElementById("recModal").classList.add("show");
+}
+
+/* ---- Brouillons de recrutement : si on ferme sans envoyer, la saisie reste
+   enregistrée sur l'appareil (localStorage) et peut être reprise ou supprimée.
+   Rien ne part en base : c'est purement local au navigateur du formateur. ---- */
+function recDraftKey(kind){ return "arcRecDraft_"+kind; }
+function recCurrentKind(){ const e=document.getElementById("recKind"); return e?e.value:""; }
+function recDraftFieldIds(s){
+  const ids=[]; (s.infos||[]).forEach(f=>ids.push(f.id)); (s.notes||[]).forEach(n=>ids.push(n.id));
+  ids.push("commentaire"); if(s.essais)ids.push("essais"); if(recAVersions(s))ids.push("rct");
+  return ids;
+}
+function recDraftMeaningful(kind,data){
+  const s=REC_FORMS[kind]; if(!s||!data)return false;
+  /* date et formateur sont pré-remplis : un brouillon pour eux seuls ne compte pas */
+  return recDraftFieldIds(s).some(id=>id!=="date"&&id!=="formateur"&&String(data[id]||"").trim()!=="");
+}
+function recSaveDraft(kind){
+  const s=REC_FORMS[kind]; if(!s)return;
+  const data={};
+  recDraftFieldIds(s).forEach(id=>{ const el=document.getElementById("rec_"+id); if(el)data[id]=el.value||""; });
+  try{
+    if(recDraftMeaningful(kind,data))localStorage.setItem(recDraftKey(kind),JSON.stringify({t:Date.now(),data}));
+    else localStorage.removeItem(recDraftKey(kind));
+  }catch(e){}
+}
+function recGetDraft(kind){ try{ return JSON.parse(localStorage.getItem(recDraftKey(kind))||"null"); }catch(e){ return null; } }
+function recHasDraft(kind){ const d=recGetDraft(kind); return !!(d&&recDraftMeaningful(kind,d.data)); }
+function recDeleteDraft(kind){ try{ localStorage.removeItem(recDraftKey(kind)); }catch(e){} try{ renderRecrutements(); }catch(e){} }
+function recRestoreDraft(kind){
+  const d=recGetDraft(kind); if(!d||!d.data)return;
+  Object.keys(d.data).forEach(id=>{ const el=document.getElementById("rec_"+id); if(el&&d.data[id]!=="")el.value=d.data[id]; });
+  try{ recRctChange(); }catch(e){}
+}
+function recAttachDraftAutosave(){
+  const b=document.getElementById("recBody"); if(!b||b._draftHooked)return;
+  b._draftHooked=true;
+  const h=()=>{ const k=recCurrentKind(); if(!k)return; try{ recSaveDraft(k); recRenderDraftBar(k); }catch(e){} };
+  b.addEventListener("input",h); b.addEventListener("change",h);
+}
+function recRenderDraftBar(kind){
+  const body=document.getElementById("recBody"); if(!body)return;
+  let bar=document.getElementById("recDraftBar");
+  if(!recHasDraft(kind)){ if(bar)bar.remove(); return; }
+  if(!bar){
+    bar=document.createElement("div"); bar.id="recDraftBar";
+    bar.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .8rem;padding:.5rem .7rem;background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.35);border-radius:8px;font-family:var(--fm);font-size:.74rem;color:#ffb37a";
+    body.insertBefore(bar, body.firstChild);
+  }
+  bar.innerHTML="<span>✎ Brouillon en cours (sur cet appareil)</span>"
+    +"<button type=\"button\" class=\"btn btn-ghost\" style=\"padding:.25rem .6rem;font-size:.72rem;color:var(--rd);border-color:rgba(255,59,92,.4)\" onclick=\"recEffaceBrouillon('"+kind+"')\">Supprimer le brouillon</button>";
+}
+function recEffaceBrouillon(kind){
+  recDeleteDraft(kind);
+  const modal=document.getElementById("recModal");
+  if(modal&&modal.classList.contains("show")){
+    document.getElementById("recBody").innerHTML=recBuild(kind);
+    const dd=document.getElementById("rec_date");
+    if(dd){const z=new Date();z.setMinutes(z.getMinutes()-z.getTimezoneOffset());dd.value=z.toISOString().slice(0,10);}
+    const me=sessionMember(); const f=document.getElementById("rec_formateur");
+    if(f&&me&&me.matricule)f.value=me.matricule;
+    recRenderDraftBar(kind);
+    recTotal();
+  }
+  try{ toast("Brouillon supprimé","info"); }catch(e){}
 }
 
 function recLire(kind){
@@ -613,6 +692,7 @@ async function saveRecrutement(){
   const envoye=await discordConfirmSend(s.cle,payload);
   if(!envoye)return;
   closeModal("recModal");
+  recDeleteDraft(kind);
   await logActivity(`${session?.user} a déposé un compte rendu de recrutement ${kind==="trooper"?"ARC Trooper":"ARC Alpha"}`
     +`${d.rct?" "+d.rct:""} pour ${d.infos.eleve} (${total}/${max}`
     +`${sp.seuil!=null?(total>=sp.seuil?", admis":", non admis"):""})`);

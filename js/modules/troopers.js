@@ -159,9 +159,7 @@ function renderTroopers(){
     const mis=parseInt(t.missions,10);
     return `<tr>
       <td><span class="grade-pill" style="color:${col}">${esc(t.regiment||"-")}</span></td>
-      <td><div style="display:flex;align-items:center;gap:.6rem">
-        <span class="grade-avatar" style="--gc:${col}">${esc(court)}</span>
-        <span class="mat">${esc(t.matricule)}</span></div></td>
+      <td><span class="mat">${esc(t.matricule)}</span></td>
       <td class="nm">${esc(t.nom||"-")}</td>
       <td>${troopersEtat(t.discipline)}</td>
       <td>${troopersEtat(t.comportement)}</td>
