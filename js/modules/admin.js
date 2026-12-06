@@ -1,4 +1,4 @@
-/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
+﻿/* (c) 2026 nepko, ARC Alpha. Tous droits réservés. Copie et réutilisation interdites sans l'accord du propriétaire. */
 /* ARC ALPHA - Module admin. */
 /* Réglage de l'effectif visé. Même niveau que l'organisation des menus :
    CMD, CMDM et administration. */
@@ -191,7 +191,6 @@ function toggleProfileEdit(){
     document.getElementById("peUser").placeholder=session?.user||"Identifiant actuel";
     document.getElementById("pePass").value="";
     document.getElementById("pePassConf").value="";
-    document.getElementById("peOldPass").value="";
     document.getElementById("profileEditErr").style.display="none";
   }
 }
@@ -206,27 +205,13 @@ async function saveProfileEdit(){
   const newUser=document.getElementById("peUser").value.trim();
   const newPass=document.getElementById("pePass").value.trim();
   const newPassConf=document.getElementById("pePassConf").value.trim();
-  const oldPass=document.getElementById("peOldPass").value.trim();
-
-  if(!oldPass){showErr("Tu dois saisir ton mot de passe actuel.");return;}
 
   if(!newUser && !newPass){showErr("Indique un nouvel identifiant ou un nouveau mot de passe.");return;}
 
-  const oldHash=cyrb53(oldPass);
   const acc=Auth.account();
   if(!acc){showErr("Compte introuvable.");return;}
-  /* Le mot de passe actuel est vérifié par la base, pas par comparaison
-     d'une empreinte lue côté navigateur. */
-  const chk=await supaRpc("arc_login",{p_ident:null,p_user_hash:session.userHash,p_pass_hash:oldHash});
-  if(chk.ok){
-    const d=Array.isArray(chk.data)?(chk.data[0]||null):(chk.data||null);
-    if(!d){showErr("Mot de passe actuel incorrect.");return;}
-  }else if(chk.missing){
-    const rows=await supaGet(T.users,`user_hash=eq.${encodeURIComponent(session.userHash)}`);
-    const cu=(rows&&rows[0])||null;
-    if(!cu){showErr("Compte introuvable.");return;}
-    if(String(cu.pass_hash)!==String(oldHash)){showErr("Mot de passe actuel incorrect.");return;}
-  }else{showErr("Vérification impossible, réessaie.");return;}
+  /* Connexion Steam : la session suffit à prouver l'identité ; aucun mot de
+     passe actuel n'est demandé pour modifier son propre profil. */
 
   if(newPass){
     if(newPass.length<3){showErr("Le nouveau mot de passe est trop court (3 caractères min).");return;}
@@ -242,9 +227,9 @@ async function saveProfileEdit(){
   if(newUser){updates.display=newUser;}
 
   if(supaOK){
-    /* le mot de passe passe par sa propre fonction (l'ancien est déjà vérifié
-       plus haut) ; une fois la base verrouillée, pass_hash n'est plus modifiable
-       en écriture directe. */
+    /* le mot de passe passe par sa propre fonction, authentifiée par la preuve
+       de session (Auth.proof) ; une fois la base verrouillée, pass_hash n'est
+       plus modifiable en écriture directe. */
     if(newPass){
       const pr=Auth.proof&&Auth.proof();
       const rc=pr?await supaRpc("arc_change_password",{p_auth_hash:pr.uh,p_auth_pass:pr.ph,p_new_pass:newPass}):{missing:true};
@@ -591,3 +576,4 @@ async function openModThread(a,b){
   }).join("")+'</div>';
   thread.scrollTop=thread.scrollHeight;
 }
+
